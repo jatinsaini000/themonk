@@ -52,7 +52,45 @@
     rel="stylesheet" />
 </head>
 
-<body class="bg-[#0a0a0a] text-[#e4e4e4] antialiased cm-grid-bg">
+<body class="bg-[#0a0a0a] text-[#e4e4e4] antialiased cm-grid-bg is-loading">
+
+  <!-- Opening Logo Preloader (Curtain Reveal) -->
+  <div id="monk-preloader" aria-label="Loading The Monk Marketing">
+    <div class="relative flex flex-col items-center px-6">
+      <!-- Ambient Glow Orb -->
+      <div class="pointer-events-none absolute -top-12 w-64 h-64 rounded-full bg-[#9929ea]/25 blur-[90px]"></div>
+
+      <!-- Animated Logo with Orbital Rings -->
+      <div class="preloader-logo-wrap mb-7">
+        <span class="preloader-ring-outer" aria-hidden="true"></span>
+        <span class="preloader-ring-inner" aria-hidden="true"></span>
+        <div class="w-24 h-24 rounded-3xl bg-[#141414] border border-white/15 flex items-center justify-center shadow-2xl">
+          <img src="/logo.png" alt="The Monk Marketing" class="preloader-logo" />
+        </div>
+      </div>
+
+      <!-- Wordmark -->
+      <div class="preloader-wordmark text-center">
+        <div class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-none">
+          The Monk<span class="text-[#9929ea]">.</span>
+        </div>
+        <div class="preloader-sticker inline-block mt-3 px-3.5 py-1 rounded-full bg-[#d0e957] text-[#3a4510] font-editorial text-xs sm:text-sm font-bold shadow-lg">
+          Influence. Simplified.
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-9 w-56 sm:w-64">
+        <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+          <div id="preloader-fill" class="preloader-bar-fill"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-[#e4e4e4]/55">
+          <span>Loading</span>
+          <span id="preloader-percent" class="text-[#ffbc01]">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast"

@@ -454,3 +454,125 @@ body {
   color: #ffffff;
   border-color: #9929ea;
 }
+
+/* ============================================================
+   Opening Preloader Animation (Creator Mania Editorial Style)
+   ============================================================ */
+body.is-loading {
+  overflow: hidden;
+}
+
+#monk-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 80px 80px;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
+  will-change: transform, opacity;
+}
+
+#monk-preloader.done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.preloader-logo-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: loaderPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.preloader-ring-outer {
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  border: 2px dashed rgba(255, 188, 1, 0.65);
+  animation: loaderSpin 8s linear infinite;
+}
+
+.preloader-ring-inner {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2.5px solid transparent;
+  border-top-color: #9929ea;
+  border-right-color: #d0e957;
+  animation: loaderSpinReverse 2.2s linear infinite;
+}
+
+.preloader-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 18px;
+  filter: drop-shadow(0 0 28px rgba(153, 41, 234, 0.55));
+}
+
+.preloader-wordmark {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: loaderSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.preloader-sticker {
+  opacity: 0;
+  transform: translateY(12px) rotate(-6deg) scale(0.85);
+  animation: loaderStickerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #9929ea 0%, #ffbc01 55%, #d0e957 100%);
+  transition: width 0.08s linear;
+}
+
+@keyframes loaderPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes loaderSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loaderStickerPop {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}

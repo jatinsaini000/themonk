@@ -623,83 +623,92 @@
           </div>
         </div>
 
-        <!-- 3 Pricing Cards -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          <!-- Starter -->
-          <div class="rounded-[26px] bg-[#141414] border border-white/10 hover:border-[#d0e957]/60 p-8 flex flex-col justify-between transition-all duration-300 cm-reveal">
+        <!-- Interactive Budget Slider (₹5,000 → ₹10,00,000+) -->
+        <div class="max-w-5xl mx-auto rounded-[32px] bg-[#121212]/95 border border-white/15 p-6 sm:p-10 lg:p-12 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur-xl cm-reveal">
+          <!-- Top Display Row -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="text-sm font-extrabold uppercase tracking-wider text-white">Starter</span>
-                <span class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider text-[#e4e4e4]">First Campaigns</span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#e4e4e4]/55">Your Campaign Budget</span>
+              <div class="flex flex-wrap items-baseline gap-3 mt-2">
+                <div id="budget-display" class="text-[clamp(2.4rem,6vw,4.2rem)] font-extrabold text-white tracking-tight leading-none">
+                  ₹50,000
+                </div>
+                <span id="budget-tier-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#9929ea] text-white text-xs font-extrabold uppercase tracking-wider">
+                  Growth Plan
+                </span>
               </div>
-              <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">₹5,000 – ₹20,000</div>
-              <p class="text-xs text-[#e4e4e4]/60 mt-2 mb-6">Low-barrier proof of concept to test local traction.</p>
-              <ul class="space-y-3 text-sm text-[#e4e4e4]/85">
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span><strong>2 Micro Influencers</strong> (10K–100K)</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span><strong>2 High-Quality Instagram Reels</strong></span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span>Content brief + 2-round approval</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span>UTM tracking &amp; analytics report</span></li>
-                <li class="flex items-center gap-2.5 text-[#e4e4e4]/60"><span>⏱</span><span>7-day campaign window</span></li>
-              </ul>
             </div>
-            <a href="#contact" data-select-package="starter"
-              class="package-select-btn mt-8 block w-full text-center py-3.5 rounded-full border border-white/20 hover:bg-[#e4e4e4] hover:text-[#0a0a0a] text-sm font-bold transition-all">
-              Select Starter Package
-            </a>
+
+            <div class="flex gap-6 sm:gap-8">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-[#e4e4e4]/50">Est. Creators</div>
+                <div id="budget-creators" class="text-xl sm:text-2xl font-extrabold text-[#ffbc01] mt-0.5">5 Creators</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-[#e4e4e4]/50">Window</div>
+                <div id="budget-window" class="text-xl sm:text-2xl font-extrabold text-[#d0e957] mt-0.5">14 Days</div>
+              </div>
+            </div>
           </div>
 
-          <!-- Growth (Most Popular) -->
-          <div class="rounded-[26px] bg-[#9929ea] text-white p-8 flex flex-col justify-between shadow-[0_20px_60px_rgba(153,41,234,0.35)] relative lg:-translate-y-4 cm-reveal" style="transition-delay:100ms">
-            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#ffbc01] text-[#0a0a0a] text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-              ★ Most Popular Package
-            </span>
-            <div>
-              <div class="flex items-center justify-between mb-5 mt-2">
-                <span class="text-sm font-extrabold uppercase tracking-wider text-white">Growth</span>
-                <span class="px-3 py-1 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider text-white">High ROAS Pick</span>
-              </div>
-              <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">₹20,000 – ₹60,000</div>
-              <p class="text-xs text-white/85 mt-2 mb-6">Organic creator reels + paid ad boosts for rapid sales.</p>
-              <ul class="space-y-3 text-sm text-white">
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span><strong>5 Influencers</strong> (Micro + Macro mix)</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span><strong>5 Reels + Meta Ad Boost</strong> on top 2</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span>Targeted ad setup &amp; management</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#d0e957] font-bold">✓</span><span>Weekly revenue dashboard</span></li>
-                <li class="flex items-center gap-2.5 text-[#ffbc01] font-semibold"><span>⏱</span><span>14-day campaign window</span></li>
-              </ul>
+          <!-- Slider Track -->
+          <div class="relative pt-2 pb-4">
+            <input type="range" id="budget-range" min="0" max="10" step="1" value="3"
+              aria-label="Select your campaign budget from ₹5,000 to ₹10,00,000+"
+              class="budget-slider" />
+            <div class="flex justify-between text-[11px] font-bold text-[#e4e4e4]/50 mt-4 px-0.5">
+              <span>₹5K</span>
+              <span class="hidden sm:inline">₹25K</span>
+              <span>₹50K</span>
+              <span class="hidden sm:inline">₹1L</span>
+              <span>₹2.5L</span>
+              <span class="hidden sm:inline">₹5L</span>
+              <span class="text-[#ffbc01]">₹10L+</span>
             </div>
-            <a href="#contact" data-select-package="growth"
-              class="package-select-btn mt-8 block w-full text-center py-3.5 rounded-full bg-[#e4e4e4] text-[#0a0a0a] hover:bg-white text-sm font-bold transition-all shadow-lg">
-              Lock In Growth Package →
-            </a>
           </div>
 
-          <!-- Scale -->
-          <div class="rounded-[26px] bg-[#141414] border border-white/10 hover:border-[#ffbc01]/60 p-8 flex flex-col justify-between transition-all duration-300 cm-reveal" style="transition-delay:200ms">
-            <div>
-              <div class="flex items-center justify-between mb-5">
-                <span class="text-sm font-extrabold uppercase tracking-wider text-white">Scale</span>
-                <span class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider text-[#ffbc01]">Full-Funnel</span>
+          <!-- Quick Preset Buttons -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pb-8 border-b border-white/10">
+            <span class="text-[11px] font-semibold text-[#e4e4e4]/50 mr-1 uppercase tracking-wider">Quick Pick:</span>
+            <button type="button" data-step="0" class="budget-preset px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-bold text-[#e4e4e4]/80 hover:border-[#9929ea] transition-colors">₹5K</button>
+            <button type="button" data-step="2" class="budget-preset px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-bold text-[#e4e4e4]/80 hover:border-[#9929ea] transition-colors">₹25K</button>
+            <button type="button" data-step="3" class="budget-preset active px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-bold text-[#e4e4e4]/80 hover:border-[#9929ea] transition-colors">₹50K</button>
+            <button type="button" data-step="4" class="budget-preset px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-bold text-[#e4e4e4]/80 hover:border-[#9929ea] transition-colors">₹1L</button>
+            <button type="button" data-step="6" class="budget-preset px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-bold text-[#e4e4e4]/80 hover:border-[#9929ea] transition-colors">₹2.5L</button>
+            <button type="button" data-step="8" class="budget-preset px-3.5 py-1.5 rounded-full border border-white/15 text-xs font-bold text-[#e4e4e4]/80 hover:border-[#9929ea] transition-colors">₹5L</button>
+            <button type="button" data-step="10" class="budget-preset px-3.5 py-1.5 rounded-full border border-[#ffbc01]/50 text-xs font-bold text-[#ffbc01] hover:bg-[#ffbc01] hover:text-[#0a0a0a] transition-colors">₹10L+</button>
+          </div>
+
+          <!-- Dynamic Included Deliverables -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-8">
+            <div class="md:col-span-7">
+              <div id="budget-tagline" class="text-sm sm:text-base font-semibold text-white mb-4">
+                Organic creator reels + paid ad boosts engineered for rapid sales.
               </div>
-              <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">₹60,000 – ₹1,20,000</div>
-              <p class="text-xs text-[#e4e4e4]/60 mt-2 mb-6">Complete Meta + Google Ads &amp; retargeting ecosystem.</p>
-              <ul class="space-y-3 text-sm text-[#e4e4e4]/85">
-                <li class="flex items-center gap-2.5"><span class="text-[#ffbc01] font-bold">✓</span><span><strong>10 Influencers</strong> (Nano, Micro &amp; Macro)</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#ffbc01] font-bold">✓</span><span><strong>10 Reels + Meta &amp; Google Ads</strong></span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#ffbc01] font-bold">✓</span><span>Lookalike &amp; custom retargeting</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#ffbc01] font-bold">✓</span><span>Full Meta Pixel + GA4 ROAS setup</span></li>
-                <li class="flex items-center gap-2.5 text-[#e4e4e4]/60"><span>⏱</span><span>30-day ongoing optimisation</span></li>
+              <ul id="budget-features" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#e4e4e4]/85">
+                <li class="flex items-center gap-2"><span class="text-[#d0e957] font-bold">✓</span><span>5 Influencers (Micro + Macro)</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#d0e957] font-bold">✓</span><span>5 Reels + Meta Ad Boost</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#d0e957] font-bold">✓</span><span>Targeted ad setup &amp; tracking</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#d0e957] font-bold">✓</span><span>Weekly revenue dashboard</span></li>
               </ul>
             </div>
-            <a href="#contact" data-select-package="scale"
-              class="package-select-btn mt-8 block w-full text-center py-3.5 rounded-full border border-white/20 hover:bg-[#e4e4e4] hover:text-[#0a0a0a] text-sm font-bold transition-all">
-              Select Scale Package
-            </a>
+
+            <div class="md:col-span-5 flex flex-col items-start md:items-end justify-center gap-3">
+              <button type="button" id="lock-budget-btn" class="cm-cta-pill text-sm sm:text-base w-full sm:w-auto justify-between">
+                <span>Lock In This Budget</span>
+                <span class="cm-arrow-circle">
+                  <svg class="w-4 h-4 -rotate-45" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </span>
+              </button>
+              <span class="text-xs text-[#e4e4e4]/50">Zero obligation • Free Creator Preview included</span>
+            </div>
           </div>
         </div>
 
         <p class="text-center text-xs text-[#e4e4e4]/45 mt-8">
-          * All prices exclude GST (18%). Custom packages available for retainer engagements and large-scale campaigns.
+          * All budgets exclude GST (18%). Drag to ₹10L+ for custom pan-India retainers &amp; dedicated campaign pods.
         </p>
       </div>
     </section>
@@ -930,13 +939,16 @@
                 class="w-full bg-[#1a1a1a] border border-white/10 rounded-2xl px-4 py-3.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#9929ea] transition-colors" />
             </div>
 
+            <input type="hidden" id="selected-budget-input" name="selected_budget" value="₹50,000" />
             <select id="package-select" name="package" required
               class="w-full bg-[#1a1a1a] border border-white/10 rounded-2xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-[#9929ea] transition-colors">
-              <option value="growth" selected>★ Growth Package (₹20,000 – ₹60,000) [Most Popular]</option>
-              <option value="starter">Starter Package (₹5,000 – ₹20,000)</option>
-              <option value="scale">Scale Package (₹60,000 – ₹1,20,000)</option>
+              <option value="starter">Starter Budget (₹5,000 – ₹20,000)</option>
+              <option value="growth" selected>★ Growth Budget (₹20,000 – ₹60,000) [Popular]</option>
+              <option value="scale">Scale Budget (₹60,000 – ₹1,20,000)</option>
+              <option value="authority">Authority Budget (₹1,20,000 – ₹5,00,000)</option>
+              <option value="enterprise">Enterprise Campaign (₹5,00,000 – ₹10,00,000)</option>
+              <option value="flagship">₹10,00,000+ (10 Lakhs+ Flagship Retainer)</option>
               <option value="preview">Free Influencer Preview Meeting Only</option>
-              <option value="custom">Custom Enterprise Retainer</option>
             </select>
 
             <textarea id="message" name="message" rows="4" placeholder="Tell us about your brand, target cities, and ROAS goals..."

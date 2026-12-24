@@ -1,15 +1,14 @@
 import './style.css';
 
 // ============================================================
-// 0. Opening Logo Preloader (Curtain Reveal)
+// 0. Opening Preloader (Light Paper · Black-Ink Monk Curtain)
 // ============================================================
 const preloader = document.getElementById('monk-preloader');
-const preloaderFill = document.getElementById('preloader-fill');
-const preloaderPercent = document.getElementById('preloader-percent');
 
 if (preloader) {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finishPreloader = () => {
+    if (preloader.classList.contains('done')) return;
     preloader.classList.add('done');
     document.body.classList.remove('is-loading');
     setTimeout(() => {
@@ -20,29 +19,15 @@ if (preloader) {
   if (prefersReduced) {
     finishPreloader();
   } else {
-    const duration = 1650;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const elapsed = now - start;
-      const raw = Math.min(elapsed / duration, 1);
-      // Smooth ease-out curve so it feels snappy and editorial
-      const eased = 1 - Math.pow(1 - raw, 2.4);
-      const pct = Math.round(eased * 100);
-
-      if (preloaderFill) preloaderFill.style.width = `${pct}%`;
-      if (preloaderPercent) preloaderPercent.textContent = `${pct}%`;
-
-      if (raw < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        setTimeout(finishPreloader, 180);
-      }
-    };
-
-    requestAnimationFrame(tick);
-    // Allow users to tap anywhere to skip
-    preloader.addEventListener('click', finishPreloader, { once: true });
+    const timer = setTimeout(finishPreloader, 2100);
+    preloader.addEventListener(
+      'click',
+      () => {
+        clearTimeout(timer);
+        finishPreloader();
+      },
+      { once: true }
+    );
   }
 }
 

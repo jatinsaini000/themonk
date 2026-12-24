@@ -54,39 +54,72 @@
 
 <body class="bg-[#0a0a0a] text-[#e4e4e4] antialiased cm-grid-bg is-loading">
 
-  <!-- Opening Logo Preloader (Curtain Reveal) -->
+  <!-- Opening Preloader (Light Paper Theme · Black-Ink Monk Animation) -->
   <div id="monk-preloader" aria-label="Loading The Monk Marketing">
     <div class="relative flex flex-col items-center px-6">
-      <!-- Ambient Glow Orb -->
-      <div class="pointer-events-none absolute -top-12 w-64 h-64 rounded-full bg-[#9929ea]/25 blur-[90px]"></div>
+      <svg viewBox="0 0 280 185" class="w-full max-w-[300px] sm:max-w-[340px] h-auto" fill="none" stroke="#0a0a0a" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Expanding Halo Signal Waves (Marketing Reach) -->
+        <circle cx="140" cy="90" r="46" stroke="#0a0a0a" stroke-width="1.4" stroke-dasharray="4 4" class="halo-pulse halo-pulse-1" />
+        <circle cx="140" cy="90" r="46" stroke="#0a0a0a" stroke-width="1.1" class="halo-pulse halo-pulse-2" />
 
-      <!-- Animated Logo with Orbital Rings -->
-      <div class="preloader-logo-wrap mb-7">
-        <span class="preloader-ring-outer" aria-hidden="true"></span>
-        <span class="preloader-ring-inner" aria-hidden="true"></span>
-        <div class="w-24 h-24 rounded-3xl bg-[#141414] border border-white/15 flex items-center justify-center shadow-2xl">
-          <img src="/logo.png" alt="The Monk Marketing" class="preloader-logo" />
-        </div>
-      </div>
+        <!-- Subtle Orbit Track -->
+        <ellipse cx="140" cy="148" rx="66" ry="12" stroke="#0a0a0a" stroke-width="1.5" opacity="0.22" class="ink-draw" />
 
-      <!-- Wordmark -->
-      <div class="preloader-wordmark text-center">
-        <div class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-none">
-          The Monk<span class="text-[#9929ea]">.</span>
-        </div>
-        <div class="preloader-sticker inline-block mt-3 px-3.5 py-1 rounded-full bg-[#d0e957] text-[#3a4510] font-editorial text-xs sm:text-sm font-bold shadow-lg">
-          Influence. Simplified.
-        </div>
-      </div>
+        <!-- Minimalist Black-Ink Monk Silhouette (Meditating & Guiding) -->
+        <g class="monk-float">
+          <path d="M104 72 A38 38 0 1 1 176 72" stroke="#0a0a0a" stroke-width="2" opacity="0.18" class="ink-draw" />
+          <circle cx="140" cy="68" r="17" fill="#0a0a0a" />
+          <path d="M132 69 Q135 72 138 69" stroke="#f6f3ec" stroke-width="1.8" />
+          <path d="M142 69 Q145 72 148 69" stroke="#f6f3ec" stroke-width="1.8" />
+          <path d="M137 75 Q140 77.5 143 75" stroke="#f6f3ec" stroke-width="1.5" />
+          <path d="M108 134 C109 103 122 90 140 90 C158 90 171 103 172 134 C172 141 163 146 140 146 C117 146 108 141 108 134 Z" fill="#0a0a0a" />
+          <path d="M122 96 L154 142" stroke="#f6f3ec" stroke-width="2.2" />
+          <path d="M128 93 L144 118" stroke="#f6f3ec" stroke-width="1.4" opacity="0.75" />
+          <ellipse cx="140" cy="144" rx="42" ry="10" fill="#0a0a0a" />
+          <path d="M112 144 Q140 137 168 144" stroke="#f6f3ec" stroke-width="1.8" />
+          <path d="M108 118 Q94 114 91 102" stroke="#0a0a0a" stroke-width="4" class="ink-draw ink-delay-1" />
+          <path d="M172 118 Q186 114 189 102" stroke="#0a0a0a" stroke-width="4" class="ink-draw ink-delay-1" />
+        </g>
 
-      <!-- Progress Bar -->
-      <div class="mt-9 w-56 sm:w-64">
-        <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-          <div id="preloader-fill" class="preloader-bar-fill"></div>
+        <!-- Left Floating Growth Bar Chart (ROAS) -->
+        <g class="pop-item pop-1">
+          <rect x="28" y="84" width="46" height="44" rx="10" fill="#f6f3ec" stroke="#0a0a0a" stroke-width="2" />
+          <rect x="37" y="112" width="6" height="10" rx="1.5" fill="#0a0a0a" class="chart-bar bar-1" />
+          <rect x="48" y="104" width="6" height="18" rx="1.5" fill="#0a0a0a" class="chart-bar bar-2" />
+          <rect x="59" y="95" width="6" height="27" rx="1.5" fill="#0a0a0a" class="chart-bar bar-3" />
+        </g>
+
+        <!-- Right Floating Rising Arrow Card (GROWTH) -->
+        <g class="pop-item pop-2">
+          <rect x="206" y="76" width="48" height="44" rx="10" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="2" />
+          <path d="M217 109 L227 99 L233 105 L243 90" stroke="#f6f3ec" stroke-width="2.6" />
+          <path d="M236 90 L243 90 L243 97" stroke="#f6f3ec" stroke-width="2.6" />
+        </g>
+
+        <!-- Top Left Creator Sparkle -->
+        <g class="pop-item pop-3">
+          <path d="M72 36 L75 45 L84 48 L75 51 L72 60 L69 51 L60 48 L69 45 Z" fill="#0a0a0a" stroke="none" />
+        </g>
+
+        <!-- Top Right Bullseye Target -->
+        <g class="pop-item pop-1">
+          <circle cx="212" cy="40" r="11" fill="#f6f3ec" stroke="#0a0a0a" stroke-width="2" />
+          <circle cx="212" cy="40" r="5" stroke="#0a0a0a" stroke-width="1.8" />
+          <circle cx="212" cy="40" r="1.8" fill="#0a0a0a" stroke="none" />
+        </g>
+
+        <text x="51" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#0a0a0a" stroke="none" opacity="0.65">ROAS</text>
+        <text x="230" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#0a0a0a" stroke="none" opacity="0.65">GROWTH</text>
+      </svg>
+
+      <!-- Editorial Wordmark & Tagline -->
+      <div class="word-rise text-center mt-2">
+        <div class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0a0a0a] leading-none">
+          The Monk<span class="opacity-35">.</span>
         </div>
-        <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold tracking-widest uppercase text-[#e4e4e4]/55">
-          <span>Loading</span>
-          <span id="preloader-percent" class="text-[#ffbc01]">0%</span>
+        <div class="text-xs sm:text-sm text-[#0a0a0a]/60 mt-2.5 tracking-wide">
+          <span class="font-editorial text-base sm:text-lg text-[#0a0a0a]/85">Calm Mind,</span>
+          <span class="font-semibold uppercase tracking-[0.16em] ml-1">Loud Results</span>
         </div>
       </div>
     </div>

@@ -456,7 +456,7 @@ body {
 }
 
 /* ============================================================
-   Opening Preloader Animation (Creator Mania Editorial Style)
+   Opening Preloader Animation (Light Paper · Black-Ink Monk)
    ============================================================ */
 body.is-loading {
   overflow: hidden;
@@ -470,13 +470,16 @@ body.is-loading {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #0a0a0a;
+  background-color: #f6f3ec;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
-  background-size: 80px 80px;
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(246, 243, 236, 0) 65%),
+    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  color: #0a0a0a;
   transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
   will-change: transform, opacity;
+  cursor: pointer;
 }
 
 #monk-preloader.done {
@@ -484,96 +487,94 @@ body.is-loading {
   pointer-events: none;
 }
 
-.preloader-logo-wrap {
-  position: relative;
-  width: 112px;
-  height: 112px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: loaderPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.ink-draw {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawInk 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.preloader-ring-outer {
-  position: absolute;
-  inset: -12px;
-  border-radius: 9999px;
-  border: 2px dashed rgba(255, 188, 1, 0.65);
-  animation: loaderSpin 8s linear infinite;
+.ink-delay-1 {
+  animation-delay: 0.15s;
 }
 
-.preloader-ring-inner {
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  border: 2.5px solid transparent;
-  border-top-color: #9929ea;
-  border-right-color: #d0e957;
-  animation: loaderSpinReverse 2.2s linear infinite;
-}
-
-.preloader-logo {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  border-radius: 18px;
-  filter: drop-shadow(0 0 28px rgba(153, 41, 234, 0.55));
-}
-
-.preloader-wordmark {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: loaderSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-}
-
-.preloader-sticker {
-  opacity: 0;
-  transform: translateY(12px) rotate(-6deg) scale(0.85);
-  animation: loaderStickerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
-}
-
-.preloader-bar-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #9929ea 0%, #ffbc01 55%, #d0e957 100%);
-  transition: width 0.08s linear;
-}
-
-@keyframes loaderPopIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.55) rotate(-10deg);
+@keyframes drawInk {
+  to {
+    stroke-dashoffset: 0;
   }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
+}
+
+.monk-float {
+  animation: gentleFloat 3.4s ease-in-out 0.5s infinite;
+  transform-origin: center;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.halo-pulse {
+  opacity: 0;
+  transform-origin: 140px 90px;
+}
+
+.halo-pulse-1 {
+  animation: haloRing 2.6s ease-out 0.35s infinite;
+}
+
+.halo-pulse-2 {
+  animation: haloRing 2.6s ease-out 1.2s infinite;
+}
+
+@keyframes haloRing {
+  0% { transform: scale(0.72); opacity: 0.38; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+.chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+}
+
+.bar-1 { animation: growBar 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+.bar-2 { animation: growBar 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards; }
+.bar-3 { animation: growBar 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards; }
+
+@keyframes growBar {
+  to { transform: scaleY(1); }
+}
+
+.pop-item {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.5);
+}
+
+.pop-1 { animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards, swayLoader 4s ease-in-out 1.2s infinite; }
+.pop-2 { animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards, swayLoader 4.5s ease-in-out 1.3s infinite reverse; }
+.pop-3 { animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.96s forwards, swayLoader 3.8s ease-in-out 1.4s infinite; }
+
+@keyframes popIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes swayLoader {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+.word-rise {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: loaderSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
 }
 
 @keyframes loaderSlideUp {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes loaderStickerPop {
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(-3deg) scale(1);
-  }
-}
-
-@keyframes loaderSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes loaderSpinReverse {
-  to {
-    transform: rotate(-360deg);
   }
 }
 

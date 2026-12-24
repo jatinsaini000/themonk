@@ -462,7 +462,159 @@ faqItems.forEach((item) => {
 });
 
 // ============================================================
-// 9. Contact Form Submission State
+// 9. Video-Matched Scroll Parallax Engine (Single rAF Loop)
+// ============================================================
+const masonryStage = document.getElementById('masonry-stage');
+const masonryCols = masonryStage ? Array.from(masonryStage.querySelectorAll('.masonry-col')) : [];
+
+const scatterStage = document.getElementById('scatter-stage');
+const scatterCards = scatterStage ? Array.from(scatterStage.querySelectorAll('.scatter-card')) : [];
+
+const expandShowcase = document.getElementById('expand-showcase');
+
+const footerCardsStage = document.getElementById('footer-cards-stage');
+const footerPopCards = footerCardsStage ? Array.from(footerCardsStage.querySelectorAll('.footer-pop-card')) : [];
+
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+
+const updateScrollAnimations = () => {
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const isMobile = window.innerWidth < 768;
+
+  // 1) Opposite-direction scrolling masonry columns in yellow section
+  if (masonryStage && masonryCols.length > 0) {
+    const rect = masonryStage.getBoundingClientRect();
+    const progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+    const centered = (progress - 0.5) * 2; // -1 to +1
+    const factor = isMobile ? 0.45 : 1;
+    masonryCols.forEach((col) => {
+      const speed = parseFloat(col.getAttribute('data-speed') || '0');
+      col.style.transform = `translate3d(0, ${(centered * speed * factor).toFixed(1)}px, 0)`;
+    });
+  }
+
+  // 2) "Proven Impact. Measured Success." scatter floating cards
+  if (scatterStage && scatterCards.length > 0 && !isMobile) {
+    const rect = scatterStage.getBoundingClientRect();
+    const progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+    const spread = Math.max(0, progress - 0.12) * 1.45;
+    scatterCards.forEach((card) => {
+      const dx = parseFloat(card.getAttribute('data-dx') || '0');
+      const dy = parseFloat(card.getAttribute('data-dy') || '0');
+      const rot = parseFloat(card.getAttribute('data-rot') || '0');
+      card.style.transform = `translate3d(${(dx * spread).toFixed(1)}px, ${(dy * spread).toFixed(1)}px, 0) rotate(${(rot * (0.4 + spread * 0.6)).toFixed(1)}deg)`;
+    });
+  }
+
+  // 3) Scroll-expanding showcase card
+  if (expandShowcase) {
+    const rect = expandShowcase.getBoundingClientRect();
+    const progress = clamp((vh - rect.top) / (vh * 0.85), 0, 1);
+    const scale = 0.84 + progress * 0.16;
+    expandShowcase.style.transform = `scale(${scale.toFixed(3)})`;
+  }
+
+  // 4) Footer overlapping team cards subtle parallax rise
+  if (footerCardsStage && footerPopCards.length > 0) {
+    const rect = footerCardsStage.getBoundingClientRect();
+    const progress = clamp((vh - rect.top) / (vh * 0.75), 0, 1);
+    footerPopCards.forEach((card) => {
+      const baseRot = parseFloat(card.getAttribute('data-rot') || '0');
+      const rise = parseFloat(card.getAttribute('data-rise') || '24');
+      const y = (1 - progress) * rise;
+      card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${baseRot}deg)`;
+    });
+  }
+};
+
+let scrollAnimTicking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollAnimTicking) {
+      requestAnimationFrame(() => {
+        updateScrollAnimations();
+        scrollAnimTicking = false;
+      });
+      scrollAnimTicking = true;
+    }
+  },
+  { passive: true }
+);
+window.addEventListener('resize', updateScrollAnimations, { passive: true });
+updateScrollAnimations();
+
+// ============================================================
+// 10. Interactive Draggable / Click-to-Cycle #Our Work. Deck
+// ============================================================
+const deckEl = document.getElementById('drag-deck');
+const deckNextBtn = document.getElementById('deck-next-btn');
+
+if (deckEl) {
+  let cards = Array.from(deckEl.querySelectorAll('.drag-deck-card'));
+  const slots = [
+    { x: 0, y: 0, rot: 0, scale: 1, z: 30, opacity: 1 },
+    { x: 64, y: 12, rot: 9, scale: 0.9, z: 20, opacity: 0.95 },
+    { x: -64, y: 12, rot: -9, scale: 0.9, z: 18, opacity: 0.95 },
+    { x: 112, y: 24, rot: 16, scale: 0.82, z: 10, opacity: 0.75 },
+  ];
+
+  const layoutDeck = () => {
+    const mobileSpread = window.innerWidth < 640 ? 0.52 : 1;
+    cards.forEach((card, i) => {
+      const s = slots[Math.min(i, slots.length - 1)];
+      card.style.zIndex = String(s.z);
+      card.style.opacity = String(s.opacity);
+      card.style.transform = `translate3d(${s.x * mobileSpread}px, ${s.y}px, 0) rotate(${s.rot}deg) scale(${s.scale})`;
+    });
+  };
+
+  const cycleDeck = () => {
+    const first = cards.shift();
+    if (first) cards.push(first);
+    layoutDeck();
+  };
+
+  let startX = 0;
+  let deltaX = 0;
+  let dragging = false;
+
+  deckEl.addEventListener('pointerdown', (e) => {
+    if (!cards[0]) return;
+    dragging = true;
+    startX = e.clientX;
+    deltaX = 0;
+    cards[0].classList.add('dragging');
+    deckEl.setPointerCapture?.(e.pointerId);
+  });
+
+  deckEl.addEventListener('pointermove', (e) => {
+    if (!dragging || !cards[0]) return;
+    deltaX = e.clientX - startX;
+    cards[0].style.transform = `translate3d(${deltaX}px, ${Math.abs(deltaX) * 0.08}px, 0) rotate(${deltaX * 0.07}deg) scale(1.02)`;
+  });
+
+  const endDrag = () => {
+    if (!dragging || !cards[0]) return;
+    dragging = false;
+    cards[0].classList.remove('dragging');
+    if (Math.abs(deltaX) > 65 || Math.abs(deltaX) < 6) {
+      cycleDeck();
+    } else {
+      layoutDeck();
+    }
+    deltaX = 0;
+  };
+
+  deckEl.addEventListener('pointerup', endDrag);
+  deckEl.addEventListener('pointercancel', endDrag);
+  if (deckNextBtn) deckNextBtn.addEventListener('click', cycleDeck);
+  window.addEventListener('resize', layoutDeck, { passive: true });
+  layoutDeck();
+}
+
+// ============================================================
+// 11. Contact Form Submission State
 // ============================================================
 const contactForm = document.getElementById('campaign-form');
 if (contactForm) {

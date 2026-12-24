@@ -576,3 +576,54 @@ body.is-loading {
     transform: rotate(-360deg);
   }
 }
+
+/* ============================================================
+   Video-Matched Scroll Animations (GPU-accelerated)
+   ============================================================ */
+
+/* Opposite-direction scrolling masonry columns in yellow section */
+.masonry-col {
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+/* Scattered parallax cards behind "Proven Impact. Measured Success." */
+.scatter-card {
+  will-change: transform, opacity;
+  transition: transform 0.08s linear;
+}
+
+/* Interactive Draggable #Our Work. Card Deck */
+.drag-deck-stage {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.drag-deck-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.drag-deck-card.dragging {
+  cursor: grabbing;
+  transition: none !important;
+}
+
+/* Scroll-expanding showcase card under "Redefining the Architecture..." */
+.expand-showcase {
+  transform-origin: center center;
+  will-change: transform, border-radius;
+  transition: transform 0.08s linear;
+}
+
+/* Footer overlapping team cards subtle rise */
+.footer-pop-card {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}

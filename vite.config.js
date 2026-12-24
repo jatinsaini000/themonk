@@ -6,4 +6,9 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
   ],
+  server: {
+    watch: {
+      ignored: ['**/*.mp4'],
+    },
+  },
 })

@@ -177,9 +177,9 @@
             <div class="flex items-center gap-3">
               <div class="flex -space-x-2.5">
                 <img src="/jatin.jpg" alt="Jatin" class="w-9 h-9 rounded-full object-cover border-2 border-[#0a0a0a]" />
-                <img src="/harsh.jpg" alt="Harsh" class="w-9 h-9 rounded-full object-cover border-2 border-[#0a0a0a]" />
                 <img src="/parth.jpg" alt="Parth" class="w-9 h-9 rounded-full object-cover border-2 border-[#0a0a0a]" />
-                <img src="/abhay.jpg" alt="Abhay" class="w-9 h-9 rounded-full object-cover border-2 border-[#0a0a0a]" />
+                <span class="w-9 h-9 rounded-full bg-[#9929ea] text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-[#0a0a0a]">2K+</span>
+                <span class="w-9 h-9 rounded-full bg-[#d0e957] text-[#3a4510] text-xs font-extrabold flex items-center justify-center border-2 border-[#0a0a0a]">↗</span>
               </div>
               <div class="leading-tight">
                 <div class="flex items-center gap-0.5 text-[#ffbc01] text-sm">
@@ -198,38 +198,46 @@
           </div>
         </div>
 
-        <!-- Right Floating Stacked Creator Cards (exact Creator Mania collage) -->
-        <div class="lg:col-span-5 relative h-[380px] sm:h-[460px] flex items-center justify-center">
-          <!-- Back Top-Right Card -->
-          <div class="float-card absolute top-2 right-4 sm:right-2 w-[210px] sm:w-[250px] aspect-[4/5] rounded-[26px] overflow-hidden border-2 border-white/15 shadow-2xl bg-[#181818]"
+        <!-- Right Floating Stacked Creator Cards (exact Creator Mania framed collage) -->
+        <div class="lg:col-span-5 relative h-[390px] sm:h-[470px] flex items-center justify-center">
+          <!-- Back Top-Right Card (Purple Frame) -->
+          <div class="float-card absolute top-3 right-3 sm:right-2 w-[210px] sm:w-[252px] aspect-[4/5] rounded-[26px] border-[3px] border-[#9929ea] p-1.5 shadow-2xl bg-[#181818]"
             style="--tilt: 6deg; transform: rotate(6deg);">
-            <img src="/jatin.jpg" alt="The Monk Founder Jatin" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <div class="absolute top-3 left-3 bg-[#9929ea] text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
-              <span>2x–5x</span> <span class="text-[10px] font-medium opacity-90">ROAS</span>
+            <div class="relative w-full h-full rounded-[20px] overflow-hidden">
+              <img src="/jatin.jpg" alt="The Monk Founder Jatin" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#d0e957]">Founder &amp; Strategy</div>
+                <div class="text-sm font-extrabold">Jatin Saini</div>
+              </div>
             </div>
-            <div class="absolute bottom-3 left-3 right-3 text-white">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#d0e957]">Performance-First</div>
-              <div class="text-sm font-extrabold">Founder-Led Strategy</div>
+            <!-- Sticker breaking OUTSIDE card frame -->
+            <div class="sticker-break absolute -top-4 -left-5 bg-[#e4e4e4] text-[#9929ea] px-3.5 py-1.5 rounded-2xl -rotate-6">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-[#0a0a0a]/60 leading-none">Avg. ROAS</div>
+              <div class="text-lg sm:text-xl font-extrabold leading-tight">2x–5x</div>
             </div>
           </div>
 
-          <!-- Front Bottom-Left Card -->
-          <div class="float-card-delay absolute bottom-0 left-2 sm:left-6 w-[205px] sm:w-[240px] aspect-[4/5] rounded-[26px] overflow-hidden border-2 border-[#e4e4e4]/30 shadow-2xl bg-[#181818]"
+          <!-- Front Bottom-Left Card (Lime Frame) -->
+          <div class="float-card-delay absolute bottom-1 left-2 sm:left-6 w-[205px] sm:w-[242px] aspect-[4/5] rounded-[26px] border-[3px] border-[#d0e957] p-1.5 shadow-2xl bg-[#181818]"
             style="--tilt: -6deg; transform: rotate(-6deg);">
-            <img src="/harsh.jpg" alt="The Monk Team Harsh" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <div class="absolute top-3 right-3 bg-[#ffbc01] text-[#0a0a0a] px-3 py-1 rounded-full text-xs font-extrabold shadow-lg">
-              100% Tracked
+            <div class="relative w-full h-full rounded-[20px] overflow-hidden">
+              <img src="/parth.jpg" alt="The Monk Team Parth" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#f2b2b7]">Creator Partnerships</div>
+                <div class="text-sm font-extrabold">Parth</div>
+              </div>
             </div>
-            <div class="absolute bottom-3 left-3 right-3 text-white">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#f2b2b7]">500+ Local • 1,500+ National</div>
-              <div class="text-sm font-extrabold">Verified Creators</div>
+            <!-- Sticker breaking OUTSIDE card frame -->
+            <div class="sticker-break absolute -bottom-3 -right-5 bg-[#e4e4e4] text-[#0a0a0a] px-3.5 py-1.5 rounded-2xl rotate-3">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-[#9929ea] leading-none">Attribution</div>
+              <div class="text-base sm:text-lg font-extrabold leading-tight">100%+</div>
             </div>
           </div>
 
-          <!-- Floating Purple Stat Bubble -->
-          <div class="hidden sm:flex flex-col items-center justify-center absolute top-1/2 -translate-y-1/2 left-0 w-20 h-20 rounded-2xl bg-[#d0e957] text-[#3a4510] shadow-xl -rotate-12 font-extrabold leading-none">
+          <!-- Floating Lime Badge -->
+          <div class="hidden sm:flex flex-col items-center justify-center absolute top-1/2 -translate-y-1/2 -left-2 w-20 h-20 rounded-2xl bg-[#d0e957] text-[#3a4510] shadow-xl -rotate-12 font-extrabold leading-none border-2 border-[#0a0a0a]">
             <span class="text-lg">2K+</span>
             <span class="text-[9px] uppercase tracking-wider mt-0.5">Creators</span>
           </div>
@@ -352,17 +360,23 @@
     <!-- ============================================================
          4. FULL-BLEED YELLOW NETWORK COLLAGE (#ffbc01)
          ============================================================ -->
-    <section id="network" class="bg-[#ffbc01] text-[#0a0a0a] p-4 sm:p-7 lg:p-10">
-      <div class="max-w-[1400px] mx-auto">
-        <!-- Staggered Bento Collage -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-          <!-- Card 1 -->
-          <div class="group relative rounded-[24px] overflow-hidden bg-[#0a0a0a] aspect-[4/5] shadow-xl cm-reveal">
-            <img src="/jatin.jpg" alt="Jatin - The Monk Team" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-white">
-              <div class="text-lg font-extrabold tracking-tight leading-none">JATIN</div>
-              <div class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#d0e957] text-[#3a4510] text-[10px] font-bold uppercase tracking-wider">Founder &amp; Strategy</div>
+    <section id="network" class="relative bg-[#ffbc01] text-[#0a0a0a] p-4 sm:p-7 lg:p-10 overflow-hidden">
+      <!-- Subtle lime curved wave ribbon (from creatormania.in /creators yellow block) -->
+      <svg class="pointer-events-none absolute -top-10 left-0 w-full h-full opacity-55" viewBox="0 0 1440 700" fill="none" preserveAspectRatio="none">
+        <path d="M-40,560 C180,430 220,210 490,260 C760,310 780,590 1090,480 C1300,400 1370,180 1490,120" stroke="#d0e957" stroke-width="58" stroke-linecap="round" />
+      </svg>
+
+      <div class="max-w-[1400px] mx-auto relative z-10">
+        <!-- Staggered Creator Mania Framed Cards (Jatin & Parth only) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+          <!-- Card 1: Jatin (Purple Frame + White Nameplate) -->
+          <div class="cm-framed-card bg-[#9929ea] shadow-xl flex flex-col cm-reveal">
+            <div class="relative rounded-[16px] overflow-hidden aspect-[4/5] bg-[#0a0a0a] flex-1">
+              <img src="/jatin.jpg" alt="Jatin - The Monk Marketing" class="w-full h-full object-cover" />
+              <div class="cm-nameplate absolute bottom-2.5 left-2.5 right-2.5">
+                <div class="text-lg font-extrabold tracking-tight text-[#0a0a0a] leading-none">JATIN</div>
+                <div class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#9929ea] text-white text-[10px] font-bold uppercase tracking-wider">Founder &amp; Strategy</div>
+              </div>
             </div>
           </div>
 
@@ -370,80 +384,82 @@
           <div class="rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-6 sm:p-8 flex flex-col justify-between shadow-xl cm-reveal" style="transition-delay:80ms">
             <div>
               <span class="inline-block px-3 py-1 rounded-full bg-[#9929ea] text-white text-[10px] font-bold uppercase tracking-widest mb-4">2,000+ Network</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
                 Join Today!
               </h2>
-              <p class="text-xs sm:text-sm text-[#e4e4e4]/70 mt-2 leading-relaxed">
-                The Monk Network: 500+ city-based local influencers + 1,500+ pan-India creators.
+              <p class="text-xs sm:text-sm text-[#e4e4e4]/70 mt-3 leading-relaxed">
+                The Monk Network: 500+ city-based local influencers + 1,500+ pan-India creators — manually audited with zero bots.
               </p>
             </div>
-            <a href="#preview-meeting" class="mt-6 inline-flex items-center justify-between bg-[#ffbc01] text-[#0a0a0a] font-bold text-xs sm:text-sm px-4 py-3 rounded-full hover:bg-[#e4e4e4] transition-colors">
+            <a href="#preview-meeting" class="mt-6 inline-flex items-center justify-between bg-[#ffbc01] text-[#0a0a0a] font-bold text-xs sm:text-sm px-5 py-3.5 rounded-full hover:bg-[#e4e4e4] transition-colors">
               <span>Preview Creators</span>
               <span>→</span>
             </a>
           </div>
 
-          <!-- Card 3 -->
-          <div class="group relative rounded-[24px] overflow-hidden bg-[#0a0a0a] aspect-[4/5] shadow-xl cm-reveal" style="transition-delay:140ms">
-            <img src="/harsh.jpg" alt="Harsh - The Monk Team" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-white">
-              <div class="text-lg font-extrabold tracking-tight leading-none">HARSH</div>
-              <div class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#f2b2b7] text-[#5e2c31] text-[10px] font-bold uppercase tracking-wider">Campaigns &amp; Ads</div>
+          <!-- Card 3: Parth (Pink Frame + White Nameplate) -->
+          <div class="cm-framed-card bg-[#f2b2b7] shadow-xl flex flex-col cm-reveal" style="transition-delay:140ms">
+            <div class="relative rounded-[16px] overflow-hidden aspect-[4/5] bg-[#0a0a0a] flex-1">
+              <img src="/parth.jpg" alt="Parth - The Monk Marketing" class="w-full h-full object-cover" />
+              <div class="cm-nameplate absolute bottom-2.5 left-2.5 right-2.5">
+                <div class="text-lg font-extrabold tracking-tight text-[#0a0a0a] leading-none">PARTH</div>
+                <div class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#f2b2b7] text-[#5e2c31] text-[10px] font-bold uppercase tracking-wider">Creator Partnerships</div>
+              </div>
             </div>
           </div>
 
-          <!-- Card 4 -->
-          <div class="group relative rounded-[24px] overflow-hidden bg-[#0a0a0a] aspect-[4/5] shadow-xl cm-reveal" style="transition-delay:200ms">
-            <img src="/parth.jpg" alt="Parth - The Monk Team" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-white">
-              <div class="text-lg font-extrabold tracking-tight leading-none">PARTH</div>
-              <div class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#ffbc01] text-[#5c4300] text-[10px] font-bold uppercase tracking-wider">Creator Partnerships</div>
+          <!-- Card 4: Dark Performance Highlights Tile -->
+          <div class="rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-6 sm:p-8 flex flex-col justify-between shadow-xl cm-reveal" style="transition-delay:200ms">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-[#d0e957] text-[#3a4510] text-[10px] font-black uppercase tracking-widest mb-4">Verified Data</span>
+              <div class="space-y-4 mt-2">
+                <div class="border-b border-white/10 pb-3">
+                  <div class="text-3xl font-extrabold text-[#ffbc01] leading-none">500+</div>
+                  <div class="text-xs text-[#e4e4e4]/70 mt-1">City-based local creators</div>
+                </div>
+                <div class="border-b border-white/10 pb-3">
+                  <div class="text-3xl font-extrabold text-[#d0e957] leading-none">1,500+</div>
+                  <div class="text-xs text-[#e4e4e4]/70 mt-1">Pan-India national creators</div>
+                </div>
+                <div>
+                  <div class="text-3xl font-extrabold text-[#f2b2b7] leading-none">2x–5x</div>
+                  <div class="text-xs text-[#e4e4e4]/70 mt-1">Average tracked ROAS</div>
+                </div>
+              </div>
             </div>
+            <div class="text-[11px] text-[#e4e4e4]/50 font-medium pt-4">Direct founder access • Zero interns</div>
           </div>
         </div>
 
-        <!-- Bottom Row: Abhay + Creator Tiers Bar -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 mt-4 sm:mt-6 items-stretch">
-          <div class="md:col-span-3 group relative rounded-[24px] overflow-hidden bg-[#0a0a0a] aspect-[4/3] md:aspect-auto md:min-h-[210px] shadow-xl cm-reveal">
-            <img src="/abhay.jpg" alt="Abhay - The Monk Team" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-white">
-              <div class="text-lg font-extrabold tracking-tight leading-none">ABHAY</div>
-              <div class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#9929ea] text-white text-[10px] font-bold uppercase tracking-wider">Talent &amp; Content</div>
-            </div>
+        <!-- Bottom Row: Creator Tiers Bar -->
+        <div class="mt-5 sm:mt-6 rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-6 sm:p-8 shadow-xl flex flex-col justify-center cm-reveal" style="transition-delay:100ms">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Creator Tiers We Deploy</h3>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#ffbc01]">Zero Bots • Manually Audited</span>
           </div>
-
-          <div class="md:col-span-9 rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-6 sm:p-8 shadow-xl flex flex-col justify-center cm-reveal" style="transition-delay:100ms">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Creator Tiers We Deploy</h3>
-              <span class="text-xs font-semibold uppercase tracking-widest text-[#ffbc01]">Zero Bots • Manually Audited</span>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
+              <div class="text-lg font-extrabold text-white">Nano</div>
+              <div class="text-[11px] font-bold text-[#d0e957] uppercase">1K – 10K</div>
+              <p class="text-[11px] text-[#e4e4e4]/65 mt-1.5 leading-snug">Hyper-local audience &amp; peak peer trust.</p>
             </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
-                <div class="text-lg font-extrabold text-white">Nano</div>
-                <div class="text-[11px] font-bold text-[#d0e957] uppercase">1K – 10K</div>
-                <p class="text-[11px] text-[#e4e4e4]/65 mt-1.5 leading-snug">Hyper-local audience &amp; peak peer trust.</p>
+            <div class="rounded-2xl bg-[#9929ea]/25 border border-[#9929ea] p-4">
+              <div class="flex items-center justify-between">
+                <div class="text-lg font-extrabold text-white">Micro</div>
+                <span class="text-[9px] font-black bg-[#d0e957] text-[#3a4510] px-1.5 py-0.5 rounded">HIGH ROI</span>
               </div>
-              <div class="rounded-2xl bg-[#9929ea]/25 border border-[#9929ea] p-4">
-                <div class="flex items-center justify-between">
-                  <div class="text-lg font-extrabold text-white">Micro</div>
-                  <span class="text-[9px] font-black bg-[#d0e957] text-[#3a4510] px-1.5 py-0.5 rounded">HIGH ROI</span>
-                </div>
-                <div class="text-[11px] font-bold text-[#ffbc01] uppercase">10K – 100K</div>
-                <p class="text-[11px] text-white/85 mt-1.5 leading-snug">Best engagement &amp; dedicated buyers.</p>
-              </div>
-              <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
-                <div class="text-lg font-extrabold text-white">Macro</div>
-                <div class="text-[11px] font-bold text-[#f2b2b7] uppercase">100K – 1M</div>
-                <p class="text-[11px] text-[#e4e4e4]/65 mt-1.5 leading-snug">Mass reach &amp; category authority.</p>
-              </div>
-              <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
-                <div class="text-lg font-extrabold text-white">Mega</div>
-                <div class="text-[11px] font-bold text-[#9929ea] uppercase">1M+</div>
-                <p class="text-[11px] text-[#e4e4e4]/65 mt-1.5 leading-snug">Viral potential &amp; nationwide scale.</p>
-              </div>
+              <div class="text-[11px] font-bold text-[#ffbc01] uppercase">10K – 100K</div>
+              <p class="text-[11px] text-white/85 mt-1.5 leading-snug">Best engagement &amp; dedicated buyers.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
+              <div class="text-lg font-extrabold text-white">Macro</div>
+              <div class="text-[11px] font-bold text-[#f2b2b7] uppercase">100K – 1M</div>
+              <p class="text-[11px] text-[#e4e4e4]/65 mt-1.5 leading-snug">Mass reach &amp; category authority.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
+              <div class="text-lg font-extrabold text-white">Mega</div>
+              <div class="text-[11px] font-bold text-[#9929ea] uppercase">1M+</div>
+              <p class="text-[11px] text-[#e4e4e4]/65 mt-1.5 leading-snug">Viral potential &amp; nationwide scale.</p>
             </div>
           </div>
         </div>
@@ -482,8 +498,9 @@
                 Creator matching, high-conversion briefs, 2-round content approval, and UTM tracking on every posted reel.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[#3a4510]/20 text-xs font-bold uppercase tracking-wider">
-              Views • Reach • Saves • Clicks
+            <div class="mt-6 pt-4 border-t border-[#3a4510]/20 flex items-end justify-between gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider">Views • Reach • Clicks</span>
+              <span class="service-glass-tile flex items-center justify-center text-2xl shrink-0">🎬</span>
             </div>
           </div>
 
@@ -501,8 +518,9 @@
                 Meta &amp; Google Ads managed in-house with A/B creative testing, Pixel &amp; GA4 tracking, and weekly revenue dashboards.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[#5c4300]/20 text-xs font-bold uppercase tracking-wider">
-              Meta Ads • Google • Retargeting
+            <div class="mt-6 pt-4 border-t border-[#5c4300]/20 flex items-end justify-between gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider">Meta • Google • ROAS</span>
+              <span class="service-glass-tile flex items-center justify-center text-2xl shrink-0">📈</span>
             </div>
           </div>
 
@@ -521,8 +539,9 @@
                 Influencer reels drive organic trust, paid ads retarget engaged viewers, and we convert them into repeat buyers.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-[#5e2c31]/20 text-xs font-bold uppercase tracking-wider">
-              End-to-End ROAS Loop
+            <div class="mt-6 pt-4 border-t border-[#5e2c31]/20 flex items-end justify-between gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider">End-to-End Loop</span>
+              <span class="service-glass-tile flex items-center justify-center text-2xl shrink-0">⚡</span>
             </div>
           </div>
 
@@ -540,8 +559,9 @@
                 Product photography, lifestyle reels, ad creative design for Meta/Google, and monthly social content calendars.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-black/15 text-xs font-bold uppercase tracking-wider text-[#9929ea]">
-              Shoots • Creatives • Branding
+            <div class="mt-6 pt-4 border-t border-black/15 flex items-end justify-between gap-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#9929ea]">Shoots • Branding</span>
+              <span class="service-glass-tile flex items-center justify-center text-2xl shrink-0">📸</span>
             </div>
           </div>
         </div>
@@ -707,17 +727,28 @@
             #Our Team
           </span>
 
-          <div class="flex items-center justify-center -space-x-6 sm:-space-x-10 md:-space-x-12">
-            <!-- Card Left Outer -->
-            <div class="fan-card w-[110px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] overflow-hidden border-2 border-white/20 shadow-2xl -rotate-12 translate-y-6 bg-[#141414]">
+          <div class="flex items-center justify-center -space-x-6 sm:-space-x-10 md:-space-x-12 relative">
+            <!-- Hand-drawn purple accent -->
+            <svg class="hidden md:block absolute -left-24 bottom-2 w-20 h-20 text-[#9929ea] star-sway" viewBox="0 0 80 80" fill="none">
+              <path d="M12 58 C24 22 50 18 68 38" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M58 40 L68 38 L66 28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Card Left Outer: Stat Card -->
+            <div class="fan-card w-[110px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] border-2 border-[#d0e957]/60 shadow-2xl -rotate-12 translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-3 text-center">
+              <div class="text-2xl sm:text-4xl font-extrabold text-[#ffbc01]">2x–5x</div>
+              <div class="text-[10px] sm:text-xs font-bold text-white uppercase tracking-wider mt-1">Tracked<br />ROAS</div>
+            </div>
+            <!-- Card Left Inner: Parth -->
+            <div class="fan-card w-[125px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] overflow-hidden border-[3px] border-[#f2b2b7] shadow-2xl -rotate-6 translate-y-2 z-10 bg-[#141414] relative">
               <img src="/parth.jpg" alt="Parth" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 text-center">
+                <span class="inline-block bg-[#f2b2b7] text-[#5e2c31] text-[10px] font-bold px-2.5 py-0.5 rounded-full">Parth</span>
+              </div>
             </div>
-            <!-- Card Left Inner -->
-            <div class="fan-card w-[125px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] overflow-hidden border-2 border-white/25 shadow-2xl -rotate-6 translate-y-2 z-10 bg-[#141414]">
-              <img src="/harsh.jpg" alt="Harsh" class="w-full h-full object-cover" />
-            </div>
-            <!-- Center Hero Card -->
-            <div class="fan-card w-[145px] sm:w-[220px] md:w-[260px] aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden border-2 border-[#e4e4e4] shadow-2xl z-20 relative bg-[#141414]">
+            <!-- Center Hero Card: Jatin -->
+            <div class="fan-card w-[145px] sm:w-[220px] md:w-[260px] aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden border-[3px] border-[#e4e4e4] shadow-2xl z-20 relative bg-[#141414]">
               <img src="/jatin.jpg" alt="Jatin" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
               <div class="absolute top-3 left-3 bg-[#9929ea] text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full">
@@ -727,12 +758,14 @@
                 <span class="inline-block bg-[#e4e4e4] text-[#0a0a0a] text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full">#TheMonkMarketing</span>
               </div>
             </div>
-            <!-- Card Right Inner -->
-            <div class="fan-card w-[125px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] overflow-hidden border-2 border-white/25 shadow-2xl rotate-6 translate-y-2 z-10 bg-[#141414]">
-              <img src="/abhay.jpg" alt="Abhay" class="w-full h-full object-cover" />
+            <!-- Card Right Inner: Attribution Card -->
+            <div class="fan-card w-[125px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] border-[3px] border-[#9929ea] shadow-2xl rotate-6 translate-y-2 z-10 bg-[#9929ea] text-white flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl sm:text-4xl mb-2">📊</span>
+              <div class="text-2xl sm:text-3xl font-extrabold leading-none">100%</div>
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1.5 opacity-90">Pixel, UTM &amp;<br />GA4 Tracked</div>
             </div>
             <!-- Card Right Outer -->
-            <div class="fan-card w-[110px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] overflow-hidden border-2 border-white/20 shadow-2xl rotate-12 translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-3 text-center">
+            <div class="fan-card w-[110px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] border-2 border-white/20 shadow-2xl rotate-12 translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-3 text-center">
               <div class="text-2xl sm:text-4xl font-extrabold text-[#d0e957]">2K+</div>
               <div class="text-[10px] sm:text-xs font-bold text-white uppercase tracking-wider mt-1">Creators<br />Ready</div>
             </div>
@@ -838,7 +871,7 @@
             legendary
             <span class="inline-flex items-center -space-x-2 align-middle mx-1">
               <img src="/jatin.jpg" alt="" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#0a0a0a]" />
-              <img src="/harsh.jpg" alt="" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#0a0a0a]" />
+              <img src="/parth.jpg" alt="" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#0a0a0a]" />
               <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#ffbc01] text-[#0a0a0a] flex items-center justify-center text-base font-black border-2 border-[#0a0a0a]">↗</span>
             </span>
             together.
@@ -986,14 +1019,17 @@
 
         <div class="lg:col-span-7 space-y-3.5 cm-reveal" style="transition-delay:100ms">
           <!-- FAQ 1 -->
-          <div class="faq-item open rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-6 py-4">
+          <div class="faq-item open rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-5 sm:px-6 py-4">
             <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base">
-              <span>What happens in the Free Influencer Preview Meeting?</span>
+              <span class="flex items-center gap-3">
+                <span class="faq-accent-dot bg-[#f2b2b7] text-[#5e2c31]">✦</span>
+                <span>What happens in the Free Influencer Preview Meeting?</span>
+              </span>
               <span class="faq-icon w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-lg font-medium shrink-0">+</span>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p class="pt-3 text-sm text-[#0a0a0a]/75 leading-relaxed">
+                <p class="pt-3 pl-11 text-sm text-[#0a0a0a]/75 leading-relaxed">
                   We walk you through specific creators recommended for your brand, showing real Instagram/YouTube engagement data, audience demographics, and past brand work. There is zero obligation — you only proceed if you love the creators and strategy.
                 </p>
               </div>
@@ -1001,14 +1037,17 @@
           </div>
 
           <!-- FAQ 2 -->
-          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-6 py-4">
+          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-5 sm:px-6 py-4">
             <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base">
-              <span>How do you track ROI and prevent wasted ad spend?</span>
+              <span class="flex items-center gap-3">
+                <span class="faq-accent-dot bg-[#d0e957] text-[#3a4510]">📊</span>
+                <span>How do you track ROI and prevent wasted ad spend?</span>
+              </span>
               <span class="faq-icon w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-lg font-medium shrink-0">+</span>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p class="pt-3 text-sm text-[#0a0a0a]/75 leading-relaxed">
+                <p class="pt-3 pl-11 text-sm text-[#0a0a0a]/75 leading-relaxed">
                   Every campaign uses Meta Pixel, UTM tracking links, and GA4 events. Instead of vanity impressions, our weekly dashboards show exact reach, link clicks, conversions, and return on ad spend (typically 2x–5x ROAS).
                 </p>
               </div>
@@ -1016,14 +1055,17 @@
           </div>
 
           <!-- FAQ 3 -->
-          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-6 py-4">
+          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-5 sm:px-6 py-4">
             <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base">
-              <span>What level of creative control does our brand keep?</span>
+              <span class="flex items-center gap-3">
+                <span class="faq-accent-dot bg-[#9929ea] text-white">◈</span>
+                <span>What level of creative control does our brand keep?</span>
+              </span>
               <span class="faq-icon w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-lg font-medium shrink-0">+</span>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p class="pt-3 text-sm text-[#0a0a0a]/75 leading-relaxed">
+                <p class="pt-3 pl-11 text-sm text-[#0a0a0a]/75 leading-relaxed">
                   Complete control. You approve every creator before kickoff and review every reel before it goes live, with two revision rounds included in all packages.
                 </p>
               </div>
@@ -1031,14 +1073,17 @@
           </div>
 
           <!-- FAQ 4 -->
-          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-6 py-4">
+          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-5 sm:px-6 py-4">
             <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base">
-              <span>Can we start small before committing to a larger package?</span>
+              <span class="flex items-center gap-3">
+                <span class="faq-accent-dot bg-[#ffbc01] text-[#5c4300]">⚡</span>
+                <span>Can we start small before committing to a larger package?</span>
+              </span>
               <span class="faq-icon w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-lg font-medium shrink-0">+</span>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p class="pt-3 text-sm text-[#0a0a0a]/75 leading-relaxed">
+                <p class="pt-3 pl-11 text-sm text-[#0a0a0a]/75 leading-relaxed">
                   Yes! Our Starter Package begins at ₹5,000 – ₹20,000 for 2 Micro Influencers and a 7-day tracked campaign window so you can verify results before scaling.
                 </p>
               </div>
@@ -1046,14 +1091,17 @@
           </div>
 
           <!-- FAQ 5 -->
-          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-6 py-4">
+          <div class="faq-item rounded-[20px] bg-[#e4e4e4] text-[#0a0a0a] px-5 sm:px-6 py-4">
             <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base">
-              <span>Who manages my campaign day-to-day?</span>
+              <span class="flex items-center gap-3">
+                <span class="faq-accent-dot bg-[#f2b2b7] text-[#5e2c31]">🤝</span>
+                <span>Who manages my campaign day-to-day?</span>
+              </span>
               <span class="faq-icon w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-lg font-medium shrink-0">+</span>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p class="pt-3 text-sm text-[#0a0a0a]/75 leading-relaxed">
+                <p class="pt-3 pl-11 text-sm text-[#0a0a0a]/75 leading-relaxed">
                   You work directly with our founders — not junior interns. That means faster decisions, direct WhatsApp communication, and full accountability on every deliverable.
                 </p>
               </div>
@@ -1100,19 +1148,17 @@
         </div>
       </div>
 
-      <!-- Overlapping Team Cards Peeking Up Above Footer -->
+      <!-- Overlapping Team Cards Peeking Up Above Footer (Jatin & Parth + Network Card) -->
       <div class="relative z-10 max-w-4xl mx-auto mt-14 flex items-end justify-center -space-x-6 sm:-space-x-8 px-4 -mb-12">
-        <div class="w-[100px] sm:w-[165px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-2 border-[#ffbc01] bg-[#141414] -rotate-6 shadow-2xl">
+        <div class="w-[115px] sm:w-[180px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-[3px] border-[#ffbc01] bg-[#141414] -rotate-6 shadow-2xl">
           <img src="/parth.jpg" alt="Parth" class="w-full h-full object-cover" />
         </div>
-        <div class="w-[115px] sm:w-[185px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-2 border-[#9929ea] bg-[#141414] rotate-2 z-10 shadow-2xl">
+        <div class="w-[130px] sm:w-[205px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-[3px] border-[#9929ea] bg-[#141414] rotate-2 z-10 shadow-2xl">
           <img src="/jatin.jpg" alt="Jatin" class="w-full h-full object-cover" />
         </div>
-        <div class="w-[110px] sm:w-[175px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-2 border-[#d0e957] bg-[#141414] -rotate-3 z-10 shadow-2xl">
-          <img src="/harsh.jpg" alt="Harsh" class="w-full h-full object-cover" />
-        </div>
-        <div class="w-[100px] sm:w-[165px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-2 border-[#f2b2b7] bg-[#141414] rotate-6 shadow-2xl">
-          <img src="/abhay.jpg" alt="Abhay" class="w-full h-full object-cover" />
+        <div class="w-[115px] sm:w-[180px] aspect-[3/4] rounded-t-[22px] border-[3px] border-[#d0e957] bg-[#9929ea] text-white rotate-6 shadow-2xl flex flex-col items-center justify-start pt-8 sm:pt-12 px-3 text-center">
+          <div class="text-2xl sm:text-4xl font-extrabold leading-none text-[#ffbc01]">2K+</div>
+          <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1.5">Vetted<br />Creators</div>
         </div>
       </div>
     </section>

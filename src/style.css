@@ -591,7 +591,7 @@ body.is-loading {
 /* Scattered parallax cards behind "Proven Impact. Measured Success." */
 .scatter-card {
   will-change: transform, opacity;
-  transition: transform 0.08s linear;
+  transform: translate3d(-50%, -50%, 0);
 }
 
 /* Interactive Draggable #Our Work. Card Deck */
@@ -627,4 +627,55 @@ body.is-loading {
 .footer-pop-card {
   will-change: transform;
   transition: transform 0.1s linear;
+}
+
+/* ============================================================
+   Interactive Cursor-Tracking Blinking Eyes in "boost"
+   ============================================================ */
+.boost-eyes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.03em;
+  margin: 0 0.02em;
+  vertical-align: -0.05em;
+}
+
+.boost-eye {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.68em;
+  height: 0.68em;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: inset 0 -0.06em 0.1em rgba(0, 0, 0, 0.14), 0 0.04em 0.12em rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transform-origin: center center;
+  transition: transform 0.09s ease-in-out;
+}
+
+.boost-eye.blink {
+  transform: scaleY(0.08);
+}
+
+.boost-pupil {
+  position: relative;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 9999px;
+  background: #0a0a0a;
+  will-change: transform;
+  transition: transform 0.08s ease-out;
+}
+
+.boost-pupil::after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 18%;
+  width: 28%;
+  height: 28%;
+  border-radius: 9999px;
+  background: #ffffff;
 }

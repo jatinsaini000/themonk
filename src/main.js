@@ -422,15 +422,56 @@ if (lockBudgetBtn && budgetRange) {
 // ============================================================
 const roleInput = document.getElementById('role-input');
 const roleCards = document.querySelectorAll('.role-card');
+const activeRoleEmail = document.getElementById('active-role-email');
+const creatorExtraFields = document.getElementById('creator-extra-fields');
+const messageField = document.getElementById('message');
+const emailField = document.getElementById('email');
+
+const syncRoleUI = (role) => {
+  const isCreator = role === 'creator';
+  roleCards.forEach((c) => c.classList.toggle('active', c.getAttribute('data-role') === role));
+  if (roleInput) roleInput.value = role;
+  if (activeRoleEmail) {
+    const email = isCreator ? 'hire@themonkmarketing.in' : 'connect@themonkmarketing.in';
+    activeRoleEmail.textContent = email;
+    activeRoleEmail.href = `mailto:${email}`;
+  }
+  if (creatorExtraFields) {
+    creatorExtraFields.classList.toggle('hidden', !isCreator);
+  }
+  if (messageField) {
+    messageField.placeholder = isCreator
+      ? 'Share your city, average reel views, engagement rate, and past brand collabs...'
+      : 'Tell us about your brand, target cities, and ROAS goals...';
+  }
+  if (emailField) {
+    emailField.placeholder = isCreator ? 'Your Email Address' : 'Business Email';
+  }
+};
 
 roleCards.forEach((card) => {
   card.addEventListener('click', () => {
     const role = card.getAttribute('data-role') || 'brand';
-    roleCards.forEach((c) => c.classList.remove('active'));
-    card.classList.add('active');
-    if (roleInput) roleInput.value = role;
+    syncRoleUI(role);
+    if (packageDropdown) {
+      if (role === 'creator' && !packageDropdown.value.startsWith('creator-')) {
+        packageDropdown.value = 'creator-micro';
+      } else if (role === 'brand' && packageDropdown.value.startsWith('creator-')) {
+        packageDropdown.value = 'growth';
+      }
+    }
   });
 });
+
+if (packageDropdown) {
+  packageDropdown.addEventListener('change', () => {
+    if (packageDropdown.value.startsWith('creator-')) {
+      syncRoleUI('creator');
+    } else {
+      syncRoleUI('brand');
+    }
+  });
+}
 
 // ============================================================
 // 8. Interactive FAQ Accordion
@@ -454,6 +495,7 @@ const masonryCols = masonryStage ? Array.from(masonryStage.querySelectorAll('.ma
 
 const scatterStage = document.getElementById('scatter-stage');
 const scatterCards = scatterStage ? Array.from(scatterStage.querySelectorAll('.scatter-card')) : [];
+const scatterCenterText = document.getElementById('scatter-center-text');
 
 const expandShowcase = document.getElementById('expand-showcase');
 
@@ -478,17 +520,39 @@ const updateScrollAnimations = () => {
     });
   }
 
-  // 2) "Proven Impact. Measured Success." scatter floating cards
-  if (scatterStage && scatterCards.length > 0 && !isMobile) {
+  // 2) "Proven Impact. Measured Success." — starts animating immediately on entering view
+  if (scatterStage && scatterCards.length > 0) {
     const rect = scatterStage.getBoundingClientRect();
-    const progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-    const spread = Math.max(0, progress - 0.12) * 1.45;
+    // Start when top hits 75% of viewport height, finish smoothly over 75% viewport scroll
+    const startOffset = vh * 0.75;
+    const totalScroll = vh * 0.75;
+    const raw = clamp((startOffset - rect.top) / totalScroll, 0, 1);
+    const eased = 1 - Math.pow(1 - raw, 2.2);
+    const vwUnit = window.innerWidth / 100;
+    const vhUnit = vh / 100;
+    const mobileScale = isMobile ? 0.68 : 1;
+
     scatterCards.forEach((card) => {
-      const dx = parseFloat(card.getAttribute('data-dx') || '0');
-      const dy = parseFloat(card.getAttribute('data-dy') || '0');
-      const rot = parseFloat(card.getAttribute('data-rot') || '0');
-      card.style.transform = `translate3d(${(dx * spread).toFixed(1)}px, ${(dy * spread).toFixed(1)}px, 0) rotate(${(rot * (0.4 + spread * 0.6)).toFixed(1)}deg)`;
+      const sx = parseFloat(card.getAttribute('data-sx') || '0') * (isMobile ? 0.35 : 0.48);
+      const sy = parseFloat(card.getAttribute('data-sy') || '0') * (isMobile ? 0.42 : 0.52);
+      const srot = parseFloat(card.getAttribute('data-srot') || '0');
+      const ex = parseFloat(card.getAttribute('data-ex') || '0');
+      const ey = parseFloat(card.getAttribute('data-ey') || '0');
+      const erot = parseFloat(card.getAttribute('data-erot') || '0');
+
+      const tx = (sx + (ex - sx) * eased) * vwUnit;
+      const ty = (sy + (ey - sy) * eased) * vhUnit;
+      const rot = srot + (erot - srot) * eased;
+      const scale = (1.06 - eased * 0.08) * (isMobile ? 0.88 : 1);
+
+      card.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) rotate(${rot.toFixed(1)}deg) scale(${(scale / (isMobile ? 1 : mobileScale)).toFixed(3)})`;
     });
+
+    if (scatterCenterText) {
+      const textReveal = clamp((eased - 0.08) / 0.5, 0, 1);
+      scatterCenterText.style.opacity = textReveal.toFixed(3);
+      scatterCenterText.style.transform = `scale(${(0.86 + textReveal * 0.14).toFixed(3)})`;
+    }
   }
 
   // 3) Scroll-expanding showcase card
@@ -530,72 +594,72 @@ window.addEventListener('resize', updateScrollAnimations, { passive: true });
 updateScrollAnimations();
 
 // ============================================================
-// 10. Interactive Draggable / Click-to-Cycle #Our Work. Deck
+// 10. Interactive Cursor-Tracking Blinking Eyes in "boost"
 // ============================================================
-const deckEl = document.getElementById('drag-deck');
-const deckNextBtn = document.getElementById('deck-next-btn');
+const boostEyes = Array.from(document.querySelectorAll('.boost-eye'));
+const boostPupils = Array.from(document.querySelectorAll('.boost-pupil'));
 
-if (deckEl) {
-  let cards = Array.from(deckEl.querySelectorAll('.drag-deck-card'));
-  const slots = [
-    { x: 0, y: 0, rot: 0, scale: 1, z: 30, opacity: 1 },
-    { x: 64, y: 12, rot: 9, scale: 0.9, z: 20, opacity: 0.95 },
-    { x: -64, y: 12, rot: -9, scale: 0.9, z: 18, opacity: 0.95 },
-    { x: 112, y: 24, rot: 16, scale: 0.82, z: 10, opacity: 0.75 },
-  ];
+if (boostEyes.length > 0 && boostPupils.length > 0) {
+  let lastMouseMove = 0;
 
-  const layoutDeck = () => {
-    const mobileSpread = window.innerWidth < 640 ? 0.52 : 1;
-    cards.forEach((card, i) => {
-      const s = slots[Math.min(i, slots.length - 1)];
-      card.style.zIndex = String(s.z);
-      card.style.opacity = String(s.opacity);
-      card.style.transform = `translate3d(${s.x * mobileSpread}px, ${s.y}px, 0) rotate(${s.rot}deg) scale(${s.scale})`;
+  const movePupils = (clientX, clientY) => {
+    boostEyes.forEach((eye, idx) => {
+      const pupil = boostPupils[idx];
+      if (!pupil) return;
+      const rect = eye.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const angle = Math.atan2(dy, dx);
+      const maxDist = rect.width * 0.21;
+      const dist = Math.min(maxDist, Math.hypot(dx, dy) * 0.12);
+      const px = Math.cos(angle) * dist;
+      const py = Math.sin(angle) * dist;
+      pupil.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
     });
   };
 
-  const cycleDeck = () => {
-    const first = cards.shift();
-    if (first) cards.push(first);
-    layoutDeck();
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      lastMouseMove = performance.now();
+      movePupils(e.clientX, e.clientY);
+    },
+    { passive: true }
+  );
+
+  // Subtle idle glance on touch/mobile when mouse hasn't moved recently
+  setInterval(() => {
+    if (performance.now() - lastMouseMove < 2500) return;
+    const angle = Math.random() * Math.PI * 2;
+    boostEyes.forEach((eye, idx) => {
+      const pupil = boostPupils[idx];
+      if (!pupil) return;
+      const maxDist = eye.getBoundingClientRect().width * 0.15;
+      pupil.style.transform = `translate3d(${(Math.cos(angle) * maxDist).toFixed(1)}px, ${(Math.sin(angle) * maxDist).toFixed(1)}px, 0)`;
+    });
+  }, 2600);
+
+  // Natural blinking loop (with occasional double blink)
+  const triggerBlink = () => {
+    boostEyes.forEach((eye) => eye.classList.add('blink'));
+    setTimeout(() => {
+      boostEyes.forEach((eye) => eye.classList.remove('blink'));
+    }, 130);
   };
 
-  let startX = 0;
-  let deltaX = 0;
-  let dragging = false;
-
-  deckEl.addEventListener('pointerdown', (e) => {
-    if (!cards[0]) return;
-    dragging = true;
-    startX = e.clientX;
-    deltaX = 0;
-    cards[0].classList.add('dragging');
-    deckEl.setPointerCapture?.(e.pointerId);
-  });
-
-  deckEl.addEventListener('pointermove', (e) => {
-    if (!dragging || !cards[0]) return;
-    deltaX = e.clientX - startX;
-    cards[0].style.transform = `translate3d(${deltaX}px, ${Math.abs(deltaX) * 0.08}px, 0) rotate(${deltaX * 0.07}deg) scale(1.02)`;
-  });
-
-  const endDrag = () => {
-    if (!dragging || !cards[0]) return;
-    dragging = false;
-    cards[0].classList.remove('dragging');
-    if (Math.abs(deltaX) > 65 || Math.abs(deltaX) < 6) {
-      cycleDeck();
-    } else {
-      layoutDeck();
-    }
-    deltaX = 0;
+  const scheduleBlink = () => {
+    const delay = 2200 + Math.random() * 2800;
+    setTimeout(() => {
+      triggerBlink();
+      if (Math.random() < 0.28) {
+        setTimeout(triggerBlink, 240);
+      }
+      scheduleBlink();
+    }, delay);
   };
-
-  deckEl.addEventListener('pointerup', endDrag);
-  deckEl.addEventListener('pointercancel', endDrag);
-  if (deckNextBtn) deckNextBtn.addEventListener('click', cycleDeck);
-  window.addEventListener('resize', layoutDeck, { passive: true });
-  layoutDeck();
+  scheduleBlink();
 }
 
 // ============================================================

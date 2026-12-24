@@ -1,89 +1,345 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #ffb695;
-  --color-primary-container: #f1650e;
-  --color-on-primary-container: #4c1a00;
-  --color-surface: #1d100b;
-  --color-surface-container: #2a1c16;
-  --color-on-surface: #f7ddd3;
-  --color-on-surface-variant: #e1bfb2;
-  --color-background: #0F0F0F;
-  --color-outline-variant: #594137;
+  --color-cm-dark: #0a0a0a;
+  --color-cm-light: #e4e4e4;
+  --color-cm-purple: #9929ea;
+  --color-cm-yellow: #ffbc01;
+  --color-cm-lime: #d0e957;
+  --color-cm-pink: #f2b2b7;
+  --color-cm-pink-ink: #5e2c31;
+  --color-cm-yellow-ink: #5c4300;
+  --color-cm-lime-ink: #3a4510;
 
-  --font-display: "Epilogue", sans-serif;
-  --font-body: "Be Vietnam Pro", sans-serif;
-  --font-label: "Space Grotesk", sans-serif;
+  --font-rethink: "Rethink Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-lora: "Lora", Georgia, serif;
+  --font-inter: "Inter", sans-serif;
+}
 
-  --animate-glow: glow 10s ease-in-out infinite;
-  --animate-fade-in-up: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+:root {
+  --bg: #0a0a0a;
+  --fg: #e4e4e4;
+  --purple: #9929ea;
+  --yellow: #ffbc01;
+  --lime: #d0e957;
+  --pink: #f2b2b7;
+}
 
-  @keyframes glow {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 0.1;
-    }
-    50% {
-      transform: scale(1.2);
-      opacity: 0.2;
-    }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Rethink Sans", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #9929ea;
+  color: #ffffff;
+}
+
+/* Subtle Creator Mania graph-grid background */
+.cm-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Editorial serif italic highlight */
+.font-editorial {
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Floating Pill Navbar */
+#navbar {
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+}
+
+#navbar.scrolled {
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-pill-link {
+  position: relative;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-pill-link.active {
+  background-color: #9929ea;
+  color: #ffffff !important;
+}
+
+/* Creator Mania White Pill CTA with Purple Arrow Circle */
+.cm-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #e4e4e4;
+  color: #0a0a0a;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.45rem 0.45rem 0.45rem 1.35rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.cm-cta-pill:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(153, 41, 234, 0.28);
+}
+
+.cm-cta-pill .cm-arrow-circle {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  background-color: #9929ea;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.cm-cta-pill:hover .cm-arrow-circle {
+  transform: rotate(0deg) scale(1.08);
+}
+
+/* Sticker Highlight Pills */
+.sticker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.08em 0.42em;
+  border-radius: 0.3em;
+  line-height: 1.05;
+  vertical-align: middle;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-pill:hover {
+  transform: rotate(0deg) scale(1.05) !important;
+}
+
+/* Infinite Logo / Niche Marquee */
+.marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.marquee-track.reverse {
+  animation: marqueeRight 36s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
   }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-/* Custom Base Styles */
-@layer base {
-  body {
-    @apply bg-background text-on-surface antialiased;
-    font-family: var(--font-body);
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
   }
-
-  ::selection {
-    @apply bg-primary-container text-white;
+  100% {
+    transform: translateX(0);
   }
 }
 
-/* Custom Utilities */
-@layer utilities {
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+/* Hero Floating Animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tilt, 0deg));
   }
-
-  header.scrolled {
-    background: rgba(15, 15, 15, 0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    height: 4.5rem;
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--tilt, 0deg) + 1deg));
   }
 }
 
-/* Scrollbar */
+.float-card {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.float-card-delay {
+  animation: floatSlow 7.5s ease-in-out infinite;
+  animation-delay: -2.5s;
+}
+
+/* Subtle Ambient Glow */
+@keyframes pulseOrb {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.28;
+  }
+}
+
+.animate-orb {
+  animation: pulseOrb 8s ease-in-out infinite;
+}
+
+/* Scroll Reveal Manifesto Words */
+.reveal-word {
+  display: inline-block;
+  opacity: 0.2;
+  filter: blur(4px);
+  transform: translateY(4px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+
+.reveal-word.lit {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+/* General Section Reveal */
+.cm-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Service Deck Tilted Cards */
+.service-deck-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+}
+
+.service-deck-card:hover {
+  transform: rotate(0deg) translateY(-16px) scale(1.035) !important;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+  z-index: 30;
+}
+
+/* Fanned Showcase Cards */
+.fan-card {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.fan-card:hover {
+  transform: translateY(-18px) rotate(0deg) scale(1.06) !important;
+  z-index: 35 !important;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.65);
+}
+
+/* FAQ Accordion */
+.faq-item .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item .faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-item .faq-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background-color: #9929ea;
+  color: #ffffff;
+}
+
+/* Contact Role Toggle Card */
+.role-card {
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.role-card.active {
+  border-color: #9929ea;
+  background-color: rgba(153, 41, 234, 0.14);
+}
+
+/* Giant Wordmark Footer */
+.giant-wordmark {
+  font-family: "Rethink Sans", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.84;
+  color: #9929ea;
+  user-select: none;
+  font-size: clamp(3.6rem, 15.8vw, 15.5rem);
+}
+
+/* Star Spin Slow */
+@keyframes slowSway {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.star-sway {
+  animation: slowSway 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F0F0F;
+  background: #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(241, 101, 14, 0.2);
-  border-radius: 4px;
+  background: rgba(153, 41, 234, 0.45);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(241, 101, 14, 0.4);
+  background: rgba(153, 41, 234, 0.8);
+}
+
+/* Toast notification */
+#toast {
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }

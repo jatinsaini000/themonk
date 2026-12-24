@@ -124,7 +124,7 @@
     <!-- ============================================================
          1. HERO SECTION (Exact Creator Mania Layout + Floating Cards)
          ============================================================ -->
-    <section id="hero" class="relative pt-28 sm:pt-36 lg:pt-40 pb-14 px-5 sm:px-8 lg:px-12 overflow-hidden">
+    <section id="hero" class="relative pt-24 sm:pt-36 lg:pt-40 pb-10 sm:pb-14 px-5 sm:px-8 lg:px-12 overflow-hidden">
       <!-- Ambient Purple & Yellow Orbs -->
       <div class="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#9929ea]/20 blur-[130px] animate-orb"></div>
       <div class="pointer-events-none absolute top-20 right-[-80px] w-[380px] h-[380px] rounded-full bg-[#ffbc01]/15 blur-[130px] animate-orb" style="animation-delay:-4s"></div>
@@ -198,46 +198,46 @@
           </div>
         </div>
 
-        <!-- Right Floating Stacked Creator Cards (exact Creator Mania framed collage) -->
-        <div class="lg:col-span-5 relative h-[390px] sm:h-[470px] flex items-center justify-center">
+        <!-- Right Floating Stacked Creator Cards (compact on mobile, full framed collage on desktop) -->
+        <div class="lg:col-span-5 relative h-[290px] sm:h-[470px] flex items-center justify-center mt-2 lg:mt-0">
           <!-- Pink curved ribbon looping behind hero cards -->
-          <svg class="pointer-events-none absolute -top-10 -left-16 -right-10 w-[130%] h-[120%] opacity-90" viewBox="0 0 600 460" fill="none" preserveAspectRatio="none">
+          <svg class="pointer-events-none absolute -top-6 sm:-top-10 -left-10 sm:-left-16 -right-8 sm:-right-10 w-[125%] sm:w-[130%] h-[115%] sm:h-[120%] opacity-90" viewBox="0 0 600 460" fill="none" preserveAspectRatio="none">
             <path d="M18,220 C80,90 190,40 245,140 C300,240 160,360 220,415 C280,470 430,340 595,435" stroke="#f2b2b7" stroke-width="11" stroke-linecap="round" />
           </svg>
 
           <!-- Back Top-Right Card (Purple Frame) -->
-          <div class="float-card absolute top-3 right-3 sm:right-2 w-[210px] sm:w-[252px] aspect-[4/5] rounded-[26px] border-[3px] border-[#9929ea] p-1.5 shadow-2xl bg-[#181818]"
+          <div class="float-card absolute top-2 sm:top-3 right-6 sm:right-2 w-[150px] sm:w-[252px] aspect-[4/5] rounded-[20px] sm:rounded-[26px] border-[3px] border-[#9929ea] p-1 sm:p-1.5 shadow-2xl bg-[#181818]"
             style="--tilt: 6deg; transform: rotate(6deg);">
-            <div class="relative w-full h-full rounded-[20px] overflow-hidden">
-              <img src="/jatin.jpg" alt="The Monk Founder Jatin" class="w-full h-full object-cover" />
+            <div class="relative w-full h-full rounded-[15px] sm:rounded-[20px] overflow-hidden">
+              <img src="/jatin.jpg" alt="The Monk Founder Jatin" class="w-full h-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3 left-3 right-3 text-white">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-[#d0e957]">Founder &amp; Strategy</div>
-                <div class="text-sm font-extrabold">Jatin Saini</div>
+              <div class="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3 text-white">
+                <div class="text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-[#d0e957]">Founder</div>
+                <div class="text-xs sm:text-sm font-extrabold">Jatin Saini</div>
               </div>
             </div>
-            <!-- Sticker breaking OUTSIDE card frame (matches Engagement/41%+ style) -->
-            <div class="absolute -top-4 -left-7 -rotate-6">
-              <span class="relative z-10 inline-block -mb-2 ml-1 px-2.5 py-0.5 rounded-full bg-[#d0e957] text-[#3a4510] text-[10px] font-extrabold italic shadow">Avg. ROAS</span>
-              <div class="bg-[#e4e4e4] text-[#9929ea] px-4 py-1.5 rounded-2xl shadow-2xl text-2xl sm:text-[26px] font-extrabold leading-tight">2x–5x</div>
+            <!-- Sticker breaking OUTSIDE card frame -->
+            <div class="absolute -top-3 -left-4 sm:-top-4 sm:-left-7 -rotate-6">
+              <span class="relative z-10 inline-block -mb-2 ml-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#d0e957] text-[#3a4510] text-[8px] sm:text-[10px] font-extrabold italic shadow">Avg. ROAS</span>
+              <div class="bg-[#e4e4e4] text-[#9929ea] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl shadow-2xl text-base sm:text-[26px] font-extrabold leading-tight">2x–5x</div>
             </div>
           </div>
 
           <!-- Front Bottom-Left Card (Lime Frame) -->
-          <div class="float-card-delay absolute bottom-1 left-2 sm:left-6 w-[205px] sm:w-[242px] aspect-[4/5] rounded-[26px] border-[3px] border-[#d0e957] p-1.5 shadow-2xl bg-[#181818]"
+          <div class="float-card-delay absolute bottom-2 sm:bottom-1 left-6 sm:left-6 w-[146px] sm:w-[242px] aspect-[4/5] rounded-[20px] sm:rounded-[26px] border-[3px] border-[#d0e957] p-1 sm:p-1.5 shadow-2xl bg-[#181818]"
             style="--tilt: -6deg; transform: rotate(-6deg);">
-            <div class="relative w-full h-full rounded-[20px] overflow-hidden">
-              <img src="/parth.jpg" alt="The Monk Team Parth" class="w-full h-full object-cover" />
+            <div class="relative w-full h-full rounded-[15px] sm:rounded-[20px] overflow-hidden">
+              <img src="/parth.jpg" alt="The Monk Team Parth" class="w-full h-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3 left-3 right-3 text-white">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-[#f2b2b7]">Creator Partnerships</div>
-                <div class="text-sm font-extrabold">Parth</div>
+              <div class="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3 text-white">
+                <div class="text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-[#f2b2b7]">Partnerships</div>
+                <div class="text-xs sm:text-sm font-extrabold">Parth</div>
               </div>
             </div>
-            <!-- Sticker breaking OUTSIDE card frame (matches Engagement/41%+ style) -->
-            <div class="absolute -bottom-3 -right-7 rotate-3">
-              <span class="relative z-10 inline-block -mb-2 ml-1 px-2.5 py-0.5 rounded-full bg-[#d0e957] text-[#3a4510] text-[10px] font-extrabold italic shadow">Tracked</span>
-              <div class="bg-[#e4e4e4] text-[#9929ea] px-4 py-1.5 rounded-2xl shadow-2xl text-2xl sm:text-[26px] font-extrabold leading-tight">100%+</div>
+            <!-- Sticker breaking OUTSIDE card frame -->
+            <div class="absolute -bottom-2 -right-4 sm:-bottom-3 sm:-right-7 rotate-3">
+              <span class="relative z-10 inline-block -mb-2 ml-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#d0e957] text-[#3a4510] text-[8px] sm:text-[10px] font-extrabold italic shadow">Tracked</span>
+              <div class="bg-[#e4e4e4] text-[#9929ea] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl shadow-2xl text-base sm:text-[26px] font-extrabold leading-tight">100%+</div>
             </div>
           </div>
 
@@ -396,32 +396,32 @@
       </svg>
 
       <div class="max-w-[1400px] mx-auto relative z-10">
-        <!-- Staggered Creator Mania Framed Cards (Jatin & Parth only) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+        <!-- Staggered Creator Mania Framed Cards (compact 2-col on mobile so photos stay short & neat) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
           <!-- Card 1: Jatin (Purple Frame + White Nameplate) -->
           <div class="cm-framed-card bg-[#9929ea] shadow-xl flex flex-col cm-reveal">
             <div class="relative rounded-[16px] overflow-hidden aspect-[4/5] bg-[#0a0a0a] flex-1">
-              <img src="/jatin.jpg" alt="Jatin - The Monk Marketing" class="w-full h-full object-cover" />
-              <div class="cm-nameplate absolute bottom-2.5 left-2.5 right-2.5">
-                <div class="text-lg font-extrabold tracking-tight text-[#0a0a0a] leading-none">JATIN</div>
-                <div class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#9929ea] text-white text-[10px] font-bold uppercase tracking-wider">Founder &amp; Strategy</div>
+              <img src="/jatin.jpg" alt="Jatin - The Monk Marketing" class="w-full h-full object-cover object-top" />
+              <div class="cm-nameplate absolute bottom-2 left-2 right-2 sm:bottom-2.5 sm:left-2.5 sm:right-2.5">
+                <div class="text-sm sm:text-lg font-extrabold tracking-tight text-[#0a0a0a] leading-none">JATIN</div>
+                <div class="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#9929ea] text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">Founder</div>
               </div>
             </div>
           </div>
 
           <!-- Card 2: Dark Join Today CTA Tile -->
-          <div class="rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-6 sm:p-8 flex flex-col justify-between shadow-xl cm-reveal" style="transition-delay:80ms">
+          <div class="rounded-[20px] sm:rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-4 sm:p-8 flex flex-col justify-between shadow-xl cm-reveal" style="transition-delay:80ms">
             <div>
-              <span class="inline-block px-3 py-1 rounded-full bg-[#9929ea] text-white text-[10px] font-bold uppercase tracking-widest mb-4">2,000+ Network</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#9929ea] text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-widest mb-2.5 sm:mb-4">2,000+ Network</span>
+              <h2 class="text-xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
                 Join Today!
               </h2>
-              <p class="text-xs sm:text-sm text-[#e4e4e4]/70 mt-3 leading-relaxed">
-                The Monk Network: 500+ city-based local influencers + 1,500+ pan-India creators — manually audited with zero bots.
+              <p class="text-[11px] sm:text-sm text-[#e4e4e4]/70 mt-2 sm:mt-3 leading-snug sm:leading-relaxed">
+                500+ local + 1,500+ pan-India creators.
               </p>
             </div>
-            <a href="#preview-meeting" class="mt-6 inline-flex items-center justify-between bg-[#ffbc01] text-[#0a0a0a] font-bold text-xs sm:text-sm px-5 py-3.5 rounded-full hover:bg-[#e4e4e4] transition-colors">
-              <span>Preview Creators</span>
+            <a href="#preview-meeting" class="mt-4 sm:mt-6 inline-flex items-center justify-between bg-[#ffbc01] text-[#0a0a0a] font-bold text-[10px] sm:text-sm px-3 sm:px-5 py-2 sm:py-3.5 rounded-full hover:bg-[#e4e4e4] transition-colors">
+              <span>Preview</span>
               <span>→</span>
             </a>
           </div>
@@ -429,34 +429,34 @@
           <!-- Card 3: Parth (Pink Frame + White Nameplate) -->
           <div class="cm-framed-card bg-[#f2b2b7] shadow-xl flex flex-col cm-reveal" style="transition-delay:140ms">
             <div class="relative rounded-[16px] overflow-hidden aspect-[4/5] bg-[#0a0a0a] flex-1">
-              <img src="/parth.jpg" alt="Parth - The Monk Marketing" class="w-full h-full object-cover" />
-              <div class="cm-nameplate absolute bottom-2.5 left-2.5 right-2.5">
-                <div class="text-lg font-extrabold tracking-tight text-[#0a0a0a] leading-none">PARTH</div>
-                <div class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-[#f2b2b7] text-[#5e2c31] text-[10px] font-bold uppercase tracking-wider">Creator Partnerships</div>
+              <img src="/parth.jpg" alt="Parth - The Monk Marketing" class="w-full h-full object-cover object-top" />
+              <div class="cm-nameplate absolute bottom-2 left-2 right-2 sm:bottom-2.5 sm:left-2.5 sm:right-2.5">
+                <div class="text-sm sm:text-lg font-extrabold tracking-tight text-[#0a0a0a] leading-none">PARTH</div>
+                <div class="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#f2b2b7] text-[#5e2c31] text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">Partnerships</div>
               </div>
             </div>
           </div>
 
           <!-- Card 4: Dark Performance Highlights Tile -->
-          <div class="rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-6 sm:p-8 flex flex-col justify-between shadow-xl cm-reveal" style="transition-delay:200ms">
+          <div class="rounded-[20px] sm:rounded-[24px] bg-[#0a0a0a] text-[#e4e4e4] p-4 sm:p-8 flex flex-col justify-between shadow-xl cm-reveal" style="transition-delay:200ms">
             <div>
-              <span class="inline-block px-3 py-1 rounded-full bg-[#d0e957] text-[#3a4510] text-[10px] font-black uppercase tracking-widest mb-4">Verified Data</span>
-              <div class="space-y-4 mt-2">
-                <div class="border-b border-white/10 pb-3">
-                  <div class="text-3xl font-extrabold text-[#ffbc01] leading-none">500+</div>
-                  <div class="text-xs text-[#e4e4e4]/70 mt-1">City-based local creators</div>
+              <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#d0e957] text-[#3a4510] text-[8px] sm:text-[10px] font-black uppercase tracking-widest mb-2.5 sm:mb-4">Verified</span>
+              <div class="space-y-2.5 sm:space-y-4 mt-1 sm:mt-2">
+                <div class="border-b border-white/10 pb-2 sm:pb-3">
+                  <div class="text-lg sm:text-3xl font-extrabold text-[#ffbc01] leading-none">500+</div>
+                  <div class="text-[10px] sm:text-xs text-[#e4e4e4]/70 mt-0.5 sm:mt-1">Local creators</div>
                 </div>
-                <div class="border-b border-white/10 pb-3">
-                  <div class="text-3xl font-extrabold text-[#d0e957] leading-none">1,500+</div>
-                  <div class="text-xs text-[#e4e4e4]/70 mt-1">Pan-India national creators</div>
+                <div class="border-b border-white/10 pb-2 sm:pb-3">
+                  <div class="text-lg sm:text-3xl font-extrabold text-[#d0e957] leading-none">1,500+</div>
+                  <div class="text-[10px] sm:text-xs text-[#e4e4e4]/70 mt-0.5 sm:mt-1">National creators</div>
                 </div>
                 <div>
-                  <div class="text-3xl font-extrabold text-[#f2b2b7] leading-none">2x–5x</div>
-                  <div class="text-xs text-[#e4e4e4]/70 mt-1">Average tracked ROAS</div>
+                  <div class="text-lg sm:text-3xl font-extrabold text-[#f2b2b7] leading-none">2x–5x</div>
+                  <div class="text-[10px] sm:text-xs text-[#e4e4e4]/70 mt-0.5 sm:mt-1">Avg. ROAS</div>
                 </div>
               </div>
             </div>
-            <div class="text-[11px] text-[#e4e4e4]/50 font-medium pt-4">Direct founder access • Zero interns</div>
+            <div class="hidden sm:block text-[11px] text-[#e4e4e4]/50 font-medium pt-4">Direct founder access • Zero interns</div>
           </div>
         </div>
 
@@ -765,7 +765,7 @@
             #Our Team
           </span>
 
-          <div class="flex items-center justify-center -space-x-6 sm:-space-x-10 md:-space-x-12 relative">
+          <div class="flex items-center justify-center -space-x-4 sm:-space-x-10 md:-space-x-12 relative">
             <!-- Hand-drawn purple accent -->
             <svg class="hidden md:block absolute -left-24 bottom-2 w-20 h-20 text-[#9929ea] star-sway" viewBox="0 0 80 80" fill="none">
               <path d="M12 58 C24 22 50 18 68 38" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
@@ -773,39 +773,39 @@
             </svg>
 
             <!-- Card Left Outer: Stat Card -->
-            <div class="fan-card w-[110px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] border-2 border-[#d0e957]/60 shadow-2xl -rotate-12 translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-3 text-center">
-              <div class="text-2xl sm:text-4xl font-extrabold text-[#ffbc01]">2x–5x</div>
-              <div class="text-[10px] sm:text-xs font-bold text-white uppercase tracking-wider mt-1">Tracked<br />ROAS</div>
+            <div class="fan-card w-[76px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[16px] sm:rounded-[26px] border-2 border-[#d0e957]/60 shadow-2xl -rotate-12 translate-y-4 sm:translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-2 sm:p-3 text-center">
+              <div class="text-base sm:text-4xl font-extrabold text-[#ffbc01]">2x–5x</div>
+              <div class="text-[8px] sm:text-xs font-bold text-white uppercase tracking-wider mt-0.5 sm:mt-1">ROAS</div>
             </div>
             <!-- Card Left Inner: Parth -->
-            <div class="fan-card w-[125px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] overflow-hidden border-[3px] border-[#f2b2b7] shadow-2xl -rotate-6 translate-y-2 z-10 bg-[#141414] relative">
-              <img src="/parth.jpg" alt="Parth" class="w-full h-full object-cover" />
+            <div class="fan-card w-[94px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[16px] sm:rounded-[26px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#f2b2b7] shadow-2xl -rotate-6 translate-y-1 sm:translate-y-2 z-10 bg-[#141414] relative">
+              <img src="/parth.jpg" alt="Parth" class="w-full h-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-              <div class="absolute bottom-2.5 left-2.5 right-2.5 text-center">
-                <span class="inline-block bg-[#f2b2b7] text-[#5e2c31] text-[10px] font-bold px-2.5 py-0.5 rounded-full">Parth</span>
+              <div class="absolute bottom-2 left-1.5 right-1.5 sm:bottom-2.5 sm:left-2.5 sm:right-2.5 text-center">
+                <span class="inline-block bg-[#f2b2b7] text-[#5e2c31] text-[8px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full">Parth</span>
               </div>
             </div>
             <!-- Center Hero Card: Jatin -->
-            <div class="fan-card w-[145px] sm:w-[220px] md:w-[260px] aspect-[3/4] rounded-[22px] sm:rounded-[28px] overflow-hidden border-[3px] border-[#e4e4e4] shadow-2xl z-20 relative bg-[#141414]">
-              <img src="/jatin.jpg" alt="Jatin" class="w-full h-full object-cover" />
+            <div class="fan-card w-[116px] sm:w-[220px] md:w-[260px] aspect-[3/4] rounded-[18px] sm:rounded-[28px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#e4e4e4] shadow-2xl z-20 relative bg-[#141414]">
+              <img src="/jatin.jpg" alt="Jatin" class="w-full h-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <div class="absolute top-3 left-3 bg-[#9929ea] text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full">
-                Founder-Led
+              <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#9929ea] text-white text-[8px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
+                Founder
               </div>
-              <div class="absolute bottom-3 left-3 right-3 text-center">
-                <span class="inline-block bg-[#e4e4e4] text-[#0a0a0a] text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full">#TheMonkMarketing</span>
+              <div class="absolute bottom-2 left-1.5 right-1.5 sm:bottom-3 sm:left-3 sm:right-3 text-center">
+                <span class="inline-block bg-[#e4e4e4] text-[#0a0a0a] text-[8px] sm:text-xs font-bold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">#TheMonk</span>
               </div>
             </div>
             <!-- Card Right Inner: Attribution Card -->
-            <div class="fan-card w-[125px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] border-[3px] border-[#9929ea] shadow-2xl rotate-6 translate-y-2 z-10 bg-[#9929ea] text-white flex flex-col items-center justify-center p-4 text-center">
-              <span class="text-3xl sm:text-4xl mb-2">📊</span>
-              <div class="text-2xl sm:text-3xl font-extrabold leading-none">100%</div>
-              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1.5 opacity-90">Pixel, UTM &amp;<br />GA4 Tracked</div>
+            <div class="fan-card w-[94px] sm:w-[190px] md:w-[225px] aspect-[3/4] rounded-[16px] sm:rounded-[26px] border-[2.5px] sm:border-[3px] border-[#9929ea] shadow-2xl rotate-6 translate-y-1 sm:translate-y-2 z-10 bg-[#9929ea] text-white flex flex-col items-center justify-center p-2 sm:p-4 text-center">
+              <span class="text-xl sm:text-4xl mb-1 sm:mb-2">📊</span>
+              <div class="text-base sm:text-3xl font-extrabold leading-none">100%</div>
+              <div class="text-[8px] sm:text-xs font-bold uppercase tracking-wider mt-1 opacity-90">Tracked</div>
             </div>
             <!-- Card Right Outer -->
-            <div class="fan-card w-[110px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[20px] sm:rounded-[26px] border-2 border-white/20 shadow-2xl rotate-12 translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-3 text-center">
-              <div class="text-2xl sm:text-4xl font-extrabold text-[#d0e957]">2K+</div>
-              <div class="text-[10px] sm:text-xs font-bold text-white uppercase tracking-wider mt-1">Creators<br />Ready</div>
+            <div class="fan-card w-[76px] sm:w-[170px] md:w-[205px] aspect-[3/4] rounded-[16px] sm:rounded-[26px] border-2 border-white/20 shadow-2xl rotate-12 translate-y-4 sm:translate-y-6 bg-[#141414] flex flex-col items-center justify-center p-2 sm:p-3 text-center">
+              <div class="text-base sm:text-4xl font-extrabold text-[#d0e957]">2K+</div>
+              <div class="text-[8px] sm:text-xs font-bold text-white uppercase tracking-wider mt-0.5 sm:mt-1">Ready</div>
             </div>
           </div>
         </div>
@@ -1189,17 +1189,17 @@
         </div>
       </div>
 
-      <!-- Overlapping Team Cards Peeking Up Above Footer (Jatin & Parth + Network Card) -->
-      <div class="relative z-10 max-w-4xl mx-auto mt-14 flex items-end justify-center -space-x-6 sm:-space-x-8 px-4 -mb-12">
-        <div class="w-[115px] sm:w-[180px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-[3px] border-[#ffbc01] bg-[#141414] -rotate-6 shadow-2xl">
-          <img src="/parth.jpg" alt="Parth" class="w-full h-full object-cover" />
+      <!-- Overlapping Team Cards Peeking Up Above Footer (compact on mobile) -->
+      <div class="relative z-10 max-w-4xl mx-auto mt-10 sm:mt-14 flex items-end justify-center -space-x-4 sm:-space-x-8 px-4 -mb-8 sm:-mb-12">
+        <div class="w-[88px] sm:w-[180px] aspect-[3/4] rounded-t-[18px] sm:rounded-t-[22px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#ffbc01] bg-[#141414] -rotate-6 shadow-2xl">
+          <img src="/parth.jpg" alt="Parth" class="w-full h-full object-cover object-top" />
         </div>
-        <div class="w-[130px] sm:w-[205px] aspect-[3/4] rounded-t-[22px] overflow-hidden border-[3px] border-[#9929ea] bg-[#141414] rotate-2 z-10 shadow-2xl">
-          <img src="/jatin.jpg" alt="Jatin" class="w-full h-full object-cover" />
+        <div class="w-[102px] sm:w-[205px] aspect-[3/4] rounded-t-[18px] sm:rounded-t-[22px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#9929ea] bg-[#141414] rotate-2 z-10 shadow-2xl">
+          <img src="/jatin.jpg" alt="Jatin" class="w-full h-full object-cover object-top" />
         </div>
-        <div class="w-[115px] sm:w-[180px] aspect-[3/4] rounded-t-[22px] border-[3px] border-[#d0e957] bg-[#9929ea] text-white rotate-6 shadow-2xl flex flex-col items-center justify-start pt-8 sm:pt-12 px-3 text-center">
-          <div class="text-2xl sm:text-4xl font-extrabold leading-none text-[#ffbc01]">2K+</div>
-          <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1.5">Vetted<br />Creators</div>
+        <div class="w-[88px] sm:w-[180px] aspect-[3/4] rounded-t-[18px] sm:rounded-t-[22px] border-[2.5px] sm:border-[3px] border-[#d0e957] bg-[#9929ea] text-white rotate-6 shadow-2xl flex flex-col items-center justify-start pt-5 sm:pt-12 px-2 sm:px-3 text-center">
+          <div class="text-xl sm:text-4xl font-extrabold leading-none text-[#ffbc01]">2K+</div>
+          <div class="text-[8px] sm:text-xs font-bold uppercase tracking-wider mt-1 sm:mt-1.5">Vetted<br />Creators</div>
         </div>
       </div>
     </section>

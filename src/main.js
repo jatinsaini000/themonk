@@ -7,8 +7,22 @@ const preloader = document.getElementById('monk-preloader');
 
 if (preloader) {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finishPreloader = () => {
+  const seenKey = 'monk_preloader_seen';
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem(seenKey) === '1';
+  } catch (_) {}
+
+  const finishPreloader = (instant = false) => {
+    try {
+      sessionStorage.setItem(seenKey, '1');
+    } catch (_) {}
     if (preloader.classList.contains('done')) return;
+    if (instant) {
+      preloader.style.display = 'none';
+      document.body.classList.remove('is-loading');
+      return;
+    }
     preloader.classList.add('done');
     document.body.classList.remove('is-loading');
     setTimeout(() => {
@@ -16,15 +30,15 @@ if (preloader) {
     }, 900);
   };
 
-  if (prefersReduced) {
-    finishPreloader();
+  if (prefersReduced || alreadySeen) {
+    finishPreloader(true);
   } else {
-    const timer = setTimeout(finishPreloader, 2100);
+    const timer = setTimeout(() => finishPreloader(false), 1850);
     preloader.addEventListener(
       'click',
       () => {
         clearTimeout(timer);
-        finishPreloader();
+        finishPreloader(false);
       },
       { once: true }
     );

@@ -50,7 +50,7 @@ if (preloader) {
 // ============================================================
 const navbar = document.getElementById('navbar');
 const navLinks = document.querySelectorAll('.nav-pill-link');
-const sections = ['hero', 'services', 'packages', 'network', 'contact']
+const sections = ['hero', 'services', 'packages', 'our-work', 'contact']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -674,6 +674,77 @@ if (boostEyes.length > 0 && boostPupils.length > 0) {
     }, delay);
   };
   scheduleBlink();
+}
+
+// ============================================================
+// 10B. Interactive Draggable / Click-to-Cycle #Our Work. Deck
+// ============================================================
+const deckEl = document.getElementById('drag-deck');
+const deckNextBtn = document.getElementById('deck-next-btn');
+
+if (deckEl) {
+  let cards = Array.from(deckEl.querySelectorAll('.drag-deck-card'));
+  const slots = [
+    { x: 0, y: 0, rot: 0, scale: 1, z: 40, opacity: 1 },
+    { x: 66, y: 10, rot: 9, scale: 0.9, z: 30, opacity: 0.96 },
+    { x: -66, y: 10, rot: -9, scale: 0.9, z: 28, opacity: 0.96 },
+    { x: 118, y: 22, rot: 16, scale: 0.82, z: 20, opacity: 0.85 },
+    { x: -118, y: 22, rot: -16, scale: 0.82, z: 18, opacity: 0.85 },
+    { x: 0, y: 28, rot: 4, scale: 0.76, z: 10, opacity: 0.55 },
+  ];
+
+  const layoutDeck = () => {
+    const mobileSpread = window.innerWidth < 640 ? 0.52 : 1;
+    cards.forEach((card, i) => {
+      const s = slots[Math.min(i, slots.length - 1)];
+      card.style.zIndex = String(s.z);
+      card.style.opacity = String(s.opacity);
+      card.style.transform = `translate3d(${s.x * mobileSpread}px, ${s.y}px, 0) rotate(${s.rot}deg) scale(${s.scale})`;
+    });
+  };
+
+  const cycleDeck = () => {
+    const first = cards.shift();
+    if (first) cards.push(first);
+    layoutDeck();
+  };
+
+  let startX = 0;
+  let deltaX = 0;
+  let dragging = false;
+
+  deckEl.addEventListener('pointerdown', (e) => {
+    if (!cards[0]) return;
+    dragging = true;
+    startX = e.clientX;
+    deltaX = 0;
+    cards[0].classList.add('dragging');
+    deckEl.setPointerCapture?.(e.pointerId);
+  });
+
+  deckEl.addEventListener('pointermove', (e) => {
+    if (!dragging || !cards[0]) return;
+    deltaX = e.clientX - startX;
+    cards[0].style.transform = `translate3d(${deltaX}px, ${Math.abs(deltaX) * 0.08}px, 0) rotate(${deltaX * 0.07}deg) scale(1.02)`;
+  });
+
+  const endDrag = () => {
+    if (!dragging || !cards[0]) return;
+    dragging = false;
+    cards[0].classList.remove('dragging');
+    if (Math.abs(deltaX) > 65 || Math.abs(deltaX) < 6) {
+      cycleDeck();
+    } else {
+      layoutDeck();
+    }
+    deltaX = 0;
+  };
+
+  deckEl.addEventListener('pointerup', endDrag);
+  deckEl.addEventListener('pointercancel', endDrag);
+  if (deckNextBtn) deckNextBtn.addEventListener('click', cycleDeck);
+  window.addEventListener('resize', layoutDeck, { passive: true });
+  layoutDeck();
 }
 
 // ============================================================
